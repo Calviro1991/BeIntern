@@ -1,0 +1,843 @@
+
+/* ==========================================================
+   BeIntern - Sistema de Gestão de Estágios Comunitários
+   FAS - Instituto de Desenvolvimento Local
+
+   Estilos das interfaces de autenticação
+
+   Referência: Proposta de Design de Interfaces
+   e Identidade Visual - Versão 0.1
+   Novembro de 2026
+   ========================================================== */
+
+
+/* ==========================================================
+   1. ESTRUTURA PRINCIPAL
+   ========================================================== */
+
+.beintern-auth-body {
+    min-height: 100vh;
+    background-color: var(--beintern-bg-auth);
+    color: var(--beintern-text-primary);
+}
+
+.beintern-auth-wrapper {
+    position: relative;
+    isolation: isolate;
+
+    display: flex;
+    flex-direction: column;
+
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    overflow: hidden;
+}
+
+
+/* ==========================================================
+   2. PADRÃO DE FUNDO INSTITUCIONAL
+   ========================================================== */
+
+.beintern-auth-pattern {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%236D7C8D' stroke-width='1'%3E%3Cpath d='M24 10 L38 24 L24 38 L10 24 Z'/%3E%3Cpath d='M24 17 L31 24 L24 31 L17 24 Z'/%3E%3C/g%3E%3C/svg%3E");
+
+    background-size: 48px 48px;
+    background-repeat: repeat;
+
+    opacity: 0.07;
+    pointer-events: none;
+}
+
+[data-bs-theme="dark"] .beintern-auth-pattern {
+    opacity: 0.10;
+}
+
+
+/* ==========================================================
+   3. CABEÇALHO E CONTROLO DE TEMAS
+   ========================================================== */
+
+.beintern-auth-header {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    padding: 24px 32px;
+}
+
+.beintern-auth-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--beintern-spacing-sm);
+}
+
+.beintern-auth-actions .beintern-theme-toggle {
+    background-color: var(--beintern-bg-card);
+    box-shadow: var(--beintern-shadow-sm);
+}
+
+
+/* ==========================================================
+   4. CENTRALIZAÇÃO DO CONTEÚDO
+   ========================================================== */
+
+.beintern-auth-main {
+    flex: 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    padding: 24px;
+}
+
+.beintern-auth-container {
+    width: 100%;
+    max-width: var(--beintern-auth-card-width);
+}
+
+
+/* ==========================================================
+   5. CARTÃO DE AUTENTICAÇÃO
+   ========================================================== */
+
+.beintern-auth-card {
+    width: 100%;
+
+    padding: 0;
+
+    background-color: var(--beintern-bg-card);
+
+    border: 1px solid var(--beintern-border);
+    border-radius: var(--beintern-radius-2xl);
+
+    box-shadow: var(--beintern-shadow-xl);
+
+    overflow: hidden;
+
+    animation: beintern-auth-enter 350ms ease-out;
+}
+
+
+/* ==========================================================
+   6. CABEÇALHO INSTITUCIONAL DO CARTÃO
+   ========================================================== */
+
+.beintern-auth-card-header {
+    position: relative;
+    isolation: isolate;
+
+    padding: 32px 24px 28px;
+
+    background: var(--beintern-gradient-button);
+
+    color: var(--beintern-color-graphite);
+    text-align: center;
+
+    overflow: hidden;
+}
+
+
+/* 6.1. Elementos gráficos decorativos */
+
+.beintern-auth-decoration {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.beintern-auth-decoration::before {
+    content: "";
+
+    position: absolute;
+
+    top: -85px;
+    right: -65px;
+
+    width: 210px;
+    height: 210px;
+
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+.beintern-auth-decoration::after {
+    content: "";
+
+    position: absolute;
+
+    bottom: -115px;
+    left: -75px;
+
+    width: 230px;
+    height: 230px;
+
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+
+/* 6.2. Símbolo do BeIntern */
+
+.beintern-auth-logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 72px;
+    height: 72px;
+
+    margin-bottom: 18px;
+
+    background-color: rgba(255, 255, 255, 0.35);
+
+    border: 1px solid rgba(255, 255, 255, 0.40);
+    border-radius: var(--beintern-radius-2xl);
+
+    color: inherit;
+    font-size: 2rem;
+}
+
+.beintern-auth-logo i {
+    line-height: 1;
+}
+
+.beintern-auth-logo img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+
+/* 6.3. Título institucional */
+
+.beintern-auth-title {
+    margin: 0 0 8px;
+
+    font-size: var(--beintern-font-size-2xl);
+    font-weight: var(--beintern-font-weight-bold);
+
+    line-height: 1.3;
+    letter-spacing: -0.5px;
+}
+
+
+/* 6.4. Subtítulo institucional */
+
+.beintern-auth-subtitle {
+    margin: 0;
+
+    font-size: var(--beintern-font-size-sm);
+    font-weight: var(--beintern-font-weight-medium);
+
+    line-height: 1.5;
+}
+
+
+/* ==========================================================
+   7. CORPO DO CARTÃO
+   ========================================================== */
+
+.beintern-auth-card-body {
+    padding: 32px;
+
+    background-color: var(--beintern-bg-card);
+}
+
+.beintern-auth-form {
+    width: 100%;
+}
+
+
+/* ==========================================================
+   8. CAMPOS DO FORMULÁRIO
+   ========================================================== */
+
+.beintern-auth-field {
+    margin-bottom: 20px;
+}
+
+
+/* 8.1. Rótulos dos campos */
+
+.beintern-auth-card .form-label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: var(--beintern-text-primary);
+
+    font-size: var(--beintern-font-size-xs);
+    font-weight: var(--beintern-font-weight-bold);
+
+    letter-spacing: 0.6px;
+}
+
+
+/* 8.2. Agrupamento dos campos */
+
+.beintern-auth-form .input-group {
+    display: flex;
+    flex-wrap: nowrap;
+
+    min-height: var(--beintern-control-height);
+
+    background-color: var(--beintern-bg-input);
+
+    border: 1px solid var(--beintern-border-hover);
+    border-radius: var(--beintern-radius-lg);
+
+    transition:
+        border-color var(--beintern-transition-fast),
+        box-shadow var(--beintern-transition-fast);
+}
+
+
+/* 8.3. Estado de foco */
+
+.beintern-auth-form .input-group:focus-within {
+    border-color: var(--beintern-border-focus);
+
+    box-shadow: 0 0 0 3px rgba(239, 48, 51, 0.15);
+}
+
+
+/* 8.4. Campos de introdução */
+
+.beintern-auth-form .input-group .form-control {
+    min-width: 0;
+    min-height: var(--beintern-control-height);
+
+    padding: 12px 10px;
+
+    background-color: transparent;
+    color: var(--beintern-text-primary);
+
+    border: 0;
+    border-radius: 0;
+
+    font-family: var(--beintern-font-family);
+    font-size: var(--beintern-font-size-sm);
+
+    box-shadow: none;
+
+    transition: color var(--beintern-transition-fast);
+}
+
+.beintern-auth-form .input-group .form-control:focus {
+    background-color: transparent;
+    color: var(--beintern-text-primary);
+
+    outline: none;
+    box-shadow: none;
+}
+
+.beintern-auth-form .form-control::placeholder {
+    color: var(--beintern-text-muted);
+    opacity: 1;
+}
+
+
+/* 8.5. Ícones dos campos */
+
+.beintern-auth-form .input-group-text {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 44px;
+
+    padding: 0 12px;
+
+    background-color: transparent;
+    color: var(--beintern-text-secondary);
+
+    border: 0;
+
+    font-size: 1rem;
+}
+
+
+/* ==========================================================
+   9. VISIBILIDADE DA SENHA
+   ========================================================== */
+
+.beintern-password-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 44px;
+
+    padding: 0 12px;
+
+    background-color: transparent;
+    color: var(--beintern-text-secondary);
+
+    border: 0;
+
+    font-size: 1.125rem;
+
+    cursor: pointer;
+
+    transition:
+        color var(--beintern-transition-fast),
+        background-color var(--beintern-transition-fast);
+}
+
+.beintern-password-toggle:hover {
+    background-color: var(--beintern-bg-hover);
+    color: var(--beintern-text-primary);
+}
+
+.beintern-password-toggle:focus-visible {
+    outline: 2px solid var(--beintern-border-focus);
+    outline-offset: -3px;
+}
+
+.beintern-password-toggle i {
+    line-height: 1;
+}
+
+
+/* ==========================================================
+   10. OPÇÕES DE AUTENTICAÇÃO
+   ========================================================== */
+
+.beintern-auth-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin: 8px 0 24px;
+
+    font-size: var(--beintern-font-size-sm);
+}
+
+
+/* 10.1. Opção Lembrar */
+
+.beintern-auth-options .form-check {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    min-height: 24px;
+
+    margin: 0;
+    padding: 0;
+}
+
+.beintern-auth-options .form-check-input {
+    flex-shrink: 0;
+
+    width: 17px;
+    height: 17px;
+
+    margin: 0;
+
+    background-color: var(--beintern-bg-card);
+
+    border: 1px solid var(--beintern-border-hover);
+
+    cursor: pointer;
+}
+
+.beintern-auth-options .form-check-input:checked {
+    background-color: #C92528;
+    border-color: #C92528;
+}
+
+.beintern-auth-options .form-check-input:focus {
+    border-color: var(--beintern-border-focus);
+
+    box-shadow: 0 0 0 3px rgba(239, 48, 51, 0.15);
+}
+
+.beintern-auth-options .form-check-label {
+    color: var(--beintern-text-primary);
+
+    font-size: var(--beintern-font-size-sm);
+
+    cursor: pointer;
+}
+
+
+/* 10.2. Recuperação de senha */
+
+.beintern-auth-forgot-password {
+    color: var(--beintern-text-link);
+
+    font-size: var(--beintern-font-size-sm);
+    font-weight: var(--beintern-font-weight-medium);
+
+    text-decoration: none;
+}
+
+.beintern-auth-forgot-password:hover {
+    color: var(--bs-link-hover-color);
+    text-decoration: underline;
+}
+
+
+/* ==========================================================
+   11. BOTÃO ENTRAR
+   ========================================================== */
+
+.beintern-btn-login {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: var(--beintern-control-height);
+
+    padding: 12px 16px;
+
+    background: var(--beintern-gradient-button);
+    color: var(--beintern-color-graphite);
+
+    border: 0;
+    border-radius: var(--beintern-radius-lg);
+
+    font-size: var(--beintern-font-size-sm);
+    font-weight: var(--beintern-font-weight-bold);
+
+    cursor: pointer;
+
+    transition:
+        box-shadow var(--beintern-transition-fast),
+        transform var(--beintern-transition-fast);
+}
+
+.beintern-btn-login:hover {
+    background: var(--beintern-gradient-button);
+    color: var(--beintern-color-graphite);
+
+    box-shadow: 0 5px 16px rgba(239, 48, 51, 0.25);
+
+    transform: translateY(-1px);
+}
+
+.beintern-btn-login:active,
+.beintern-btn-login:focus {
+    background: var(--beintern-gradient-button);
+    color: var(--beintern-color-graphite);
+}
+
+.beintern-btn-login:active {
+    transform: translateY(0);
+}
+
+.beintern-btn-login:focus-visible {
+    outline: 2px solid var(--beintern-border-focus);
+    outline-offset: 4px;
+}
+
+.beintern-btn-login:disabled {
+    opacity: 0.65;
+
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+
+/* ==========================================================
+   12. BOTÃO VOLTAR
+   ========================================================== */
+
+.beintern-btn-back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: var(--beintern-control-height);
+
+    margin-top: 12px;
+    padding: 12px 16px;
+
+    background-color: var(--beintern-bg-card);
+    color: var(--beintern-text-primary);
+
+    border: 1px solid var(--beintern-border-hover);
+    border-radius: var(--beintern-radius-lg);
+
+    font-size: var(--beintern-font-size-sm);
+    font-weight: var(--beintern-font-weight-semibold);
+
+    transition:
+        background-color var(--beintern-transition-fast),
+        border-color var(--beintern-transition-fast),
+        color var(--beintern-transition-fast);
+}
+
+.beintern-btn-back:hover,
+.beintern-btn-back:active {
+    background-color: var(--beintern-bg-hover);
+    color: var(--beintern-text-primary);
+
+    border-color: var(--beintern-border-focus);
+}
+
+.beintern-btn-back:focus-visible {
+    outline: 2px solid var(--beintern-border-focus);
+    outline-offset: 3px;
+}
+
+
+/* ==========================================================
+   13. VALIDAÇÃO DOS CAMPOS
+   ========================================================== */
+
+.beintern-auth-form .input-group:has(.is-invalid) {
+    border-color: var(--beintern-danger);
+}
+
+.beintern-auth-form .input-group:has(.is-invalid):focus-within {
+    border-color: var(--beintern-danger);
+
+    box-shadow: 0 0 0 3px rgba(239, 48, 51, 0.15);
+}
+
+.beintern-auth-form .form-control.is-invalid {
+    background-image: none;
+}
+
+.beintern-auth-card .invalid-feedback {
+    margin-top: 6px;
+
+    color: var(--beintern-danger);
+
+    font-size: var(--beintern-font-size-xs);
+    font-weight: var(--beintern-font-weight-medium);
+
+    line-height: 1.5;
+}
+
+
+/* ==========================================================
+   14. MENSAGENS DE ESTADO
+   ========================================================== */
+
+.beintern-auth-card .alert {
+    margin-bottom: 20px;
+    padding: 12px 14px;
+
+    border-radius: var(--beintern-radius-lg);
+
+    font-size: var(--beintern-font-size-sm);
+    line-height: 1.5;
+}
+
+.beintern-auth-card .alert-success {
+    background-color: var(--beintern-success-bg);
+    color: var(--beintern-success);
+
+    border-color: var(--beintern-success);
+}
+
+.beintern-auth-card .alert-danger {
+    background-color: var(--beintern-danger-bg);
+    color: var(--beintern-danger);
+
+    border-color: var(--beintern-danger);
+}
+
+.beintern-auth-card .alert-warning {
+    background-color: var(--beintern-warning-bg);
+    color: var(--beintern-warning);
+
+    border-color: var(--beintern-warning);
+}
+
+.beintern-auth-card .alert-info {
+    background-color: var(--beintern-info-bg);
+    color: var(--beintern-info);
+
+    border-color: var(--beintern-info);
+}
+
+
+/* ==========================================================
+   15. RODAPÉ INSTITUCIONAL
+   ========================================================== */
+
+.beintern-auth-footer {
+    padding: 24px 16px 28px;
+
+    text-align: center;
+
+    color: var(--beintern-text-muted);
+
+    font-size: var(--beintern-font-size-xs);
+}
+
+.beintern-auth-copyright {
+    margin: 0;
+
+    line-height: 1.7;
+}
+
+
+/* ==========================================================
+   16. ADAPTAÇÕES AO TEMA ESCURO
+   ========================================================== */
+
+[data-bs-theme="dark"] .beintern-auth-card {
+    border-color: var(--beintern-border);
+
+    box-shadow: var(--beintern-shadow-xl);
+}
+
+[data-bs-theme="dark"] .beintern-auth-form .input-group:focus-within {
+    box-shadow: 0 0 0 3px rgba(255, 133, 135, 0.18);
+}
+
+[data-bs-theme="dark"] .beintern-auth-options .form-check-input:checked {
+    background-color: #C92528;
+    border-color: #FF8587;
+}
+
+
+/* ==========================================================
+   17. ANIMAÇÃO DE ENTRADA
+   ========================================================== */
+
+@keyframes beintern-auth-enter {
+
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* ==========================================================
+   18. RESPONSIVIDADE
+   ========================================================== */
+
+@media (max-width: 576px) {
+
+    .beintern-auth-header {
+        padding: 16px;
+    }
+
+    .beintern-auth-main {
+        padding: 16px;
+    }
+
+    .beintern-auth-card {
+        border-radius: var(--beintern-radius-xl);
+    }
+
+    .beintern-auth-card-header {
+        padding: 26px 20px;
+    }
+
+    .beintern-auth-card-body {
+        padding: 24px;
+    }
+
+    .beintern-auth-logo {
+        width: 60px;
+        height: 60px;
+
+        font-size: 1.75rem;
+    }
+
+    .beintern-auth-title {
+        font-size: var(--beintern-font-size-xl);
+    }
+
+    .beintern-auth-subtitle {
+        font-size: var(--beintern-font-size-xs);
+    }
+
+    .beintern-auth-form .input-group .form-control {
+        font-size: 16px;
+    }
+
+    .beintern-auth-footer {
+        padding: 20px 16px;
+    }
+
+}
+
+@media (max-width: 360px) {
+
+    .beintern-auth-main {
+        padding: 12px;
+    }
+
+    .beintern-auth-card-body {
+        padding: 20px 16px;
+    }
+
+    .beintern-auth-options {
+        font-size: var(--beintern-font-size-xs);
+    }
+
+}
+
+@media (max-height: 700px) {
+
+    .beintern-auth-header {
+        padding-top: 12px;
+        padding-bottom: 12px;
+    }
+
+    .beintern-auth-main {
+        padding-top: 12px;
+        padding-bottom: 12px;
+    }
+
+    .beintern-auth-footer {
+        padding-top: 16px;
+        padding-bottom: 16px;
+    }
+
+}
+
+
+/* ==========================================================
+   19. ACESSIBILIDADE
+   ========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .beintern-auth-card {
+        animation: none;
+    }
+
+    .beintern-auth-wrapper *,
+    .beintern-auth-wrapper *::before,
+    .beintern-auth-wrapper *::after {
+        transition: none !important;
+    }
+
+    .beintern-btn-login:hover {
+        transform: none;
+    }
+
+}

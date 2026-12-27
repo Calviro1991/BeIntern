@@ -1,0 +1,2253 @@
+/* ==========================================================
+   BeIntern - Sistema de Gestão de Estágios Comunitários
+   FAS - Instituto de Desenvolvimento Local
+   Estilos dos componentes reutilizáveis
+   ========================================================== */
+
+
+/* 1. Botão de alternância de temas */
+
+.beintern-theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+    padding: 0;
+
+    background-color: var(--beintern-bg-card);
+    color: var(--beintern-text-secondary);
+
+    border: 1px solid var(--beintern-border);
+    border-radius: var(--beintern-radius-md);
+
+    font-size: 1.125rem;
+    cursor: pointer;
+
+    transition:
+        background-color var(--beintern-transition-fast),
+        color var(--beintern-transition-fast),
+        border-color var(--beintern-transition-fast);
+}
+
+.beintern-theme-toggle:hover {
+    background-color: var(--beintern-bg-hover);
+    color: var(--beintern-text-primary);
+    border-color: var(--beintern-border);
+}
+
+.beintern-theme-toggle:focus-visible {
+    outline: 2px solid var(--beintern-text-secondary);
+    outline-offset: 2px;
+}
+
+.beintern-theme-toggle i {
+    line-height: 1;
+}
+
+/* ==========================================================
+   BeIntern — COMPONENTES ADMINISTRATIVOS REUTILIZÁVEIS
+   ========================================================== */
+
+
+/* ==========================================================
+   01. CARTÕES DE CONTEÚDO
+   ========================================================== */
+
+.beintern-card,
+.beintern-stat-card {
+    background: var(--beintern-bg-card, var(--bs-body-bg));
+
+    border: 1px solid var(
+        --beintern-border-color,
+        var(--bs-border-color)
+    );
+
+    border-radius: 12px;
+
+    box-shadow: 0 3px 12px rgba(32, 36, 56, 0.04);
+}
+
+.beintern-card-header {
+    padding: 20px 22px;
+
+    background: transparent;
+
+    border-bottom: 1px solid var(
+        --beintern-border-color,
+        var(--bs-border-color)
+    );
+}
+
+.beintern-card-title {
+    margin: 0;
+
+    color: var(--beintern-text-primary, var(--bs-body-color));
+
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.beintern-card-description {
+    margin: 6px 0 0;
+
+    color: var(--beintern-text-secondary, var(--bs-secondary-color));
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+/* ==========================================================
+   02. CARTÕES ESTATÍSTICOS
+   ========================================================== */
+
+.beintern-stat-card {
+    position: relative;
+    overflow: hidden;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.beintern-stat-card:hover {
+    transform: translateY(-2px);
+
+    box-shadow: 0 6px 18px rgba(32, 36, 56, 0.08);
+}
+
+.beintern-stat-card .card-body {
+    padding: 20px;
+}
+
+.beintern-stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 54px;
+    height: 54px;
+
+    flex-shrink: 0;
+
+    border-radius: 12px;
+
+    font-size: 24px;
+}
+
+.beintern-stat-label {
+    margin-bottom: 4px;
+
+    color: var(--beintern-text-secondary, var(--bs-secondary-color));
+
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.beintern-stat-value {
+    color: var(--beintern-text-primary, var(--bs-body-color));
+
+    font-size: 28px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+
+    line-height: 1.2;
+}
+
+
+/* ==========================================================
+   03. BOTÃO PRINCIPAL INSTITUCIONAL
+   ========================================================== */
+
+.beintern-admin-body .beintern-btn-primary {
+    --bs-btn-color: #FFFFFF;
+    --bs-btn-hover-color: #FFFFFF;
+    --bs-btn-active-color: #FFFFFF;
+    --bs-btn-disabled-color: #FFFFFF;
+
+    --bs-btn-bg: #C52229;
+    --bs-btn-hover-bg: #A91D23;
+    --bs-btn-active-bg: #941B21;
+    --bs-btn-disabled-bg: #C52229;
+
+    --bs-btn-border-color: transparent;
+    --bs-btn-hover-border-color: transparent;
+    --bs-btn-active-border-color: transparent;
+    --bs-btn-disabled-border-color: transparent;
+
+    position: relative;
+
+    padding: 10px 18px;
+
+    background: linear-gradient(
+        110deg,
+        #B81F26 0%,
+        #A66E00 100%
+    );
+
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    transition:
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+.beintern-admin-body .beintern-btn-primary:hover {
+    background: linear-gradient(
+        110deg,
+        #A91D23 0%,
+        #8F6000 100%
+    );
+
+    box-shadow: 0 4px 12px rgba(197, 34, 41, 0.20);
+}
+
+.beintern-admin-body .beintern-btn-primary:focus-visible {
+    outline: 2px solid #4B58CD;
+    outline-offset: 3px;
+}
+
+
+/* ==========================================================
+   04. FORMULÁRIOS ADMINISTRATIVOS
+   ========================================================== */
+
+.beintern-admin-body .form-label {
+    margin-bottom: 7px;
+
+    color: var(--beintern-text-primary, var(--bs-body-color));
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.beintern-admin-body .form-control,
+.beintern-admin-body .form-select {
+    min-height: 42px;
+
+    font-size: 13px;
+
+    border-radius: 8px;
+}
+
+.beintern-admin-body textarea.form-control {
+    min-height: 100px;
+}
+
+.beintern-admin-body .form-control:focus,
+.beintern-admin-body .form-select:focus {
+    border-color: #4B58CD;
+
+    box-shadow: 0 0 0 3px rgba(75, 88, 205, 0.12);
+}
+
+.beintern-admin-body .form-control.is-invalid,
+.beintern-admin-body .form-select.is-invalid {
+    border-color: var(--bs-form-invalid-border-color);
+}
+
+.beintern-admin-body .form-control.is-invalid:focus,
+.beintern-admin-body .form-select.is-invalid:focus {
+    box-shadow: 0 0 0 3px rgba(239, 48, 51, 0.15);
+}
+
+.beintern-admin-body .form-text {
+    font-size: 12px;
+}
+
+.beintern-admin-body .invalid-feedback {
+    font-size: 12px;
+}
+
+.beintern-admin-body .input-group-text {
+    color: var(--beintern-text-secondary, var(--bs-secondary-color));
+
+    background: var(--beintern-bg-hover, var(--bs-tertiary-bg));
+
+    border-radius: 8px;
+
+    font-size: 14px;
+}
+
+
+/* ==========================================================
+   05. ÁREA DE PESQUISA E FILTRAGEM
+   ========================================================== */
+
+.beintern-filter-section {
+    padding: 20px 22px;
+
+    background: transparent;
+
+    border-bottom: 1px solid var(
+        --beintern-border-color,
+        var(--bs-border-color)
+    );
+}
+
+.beintern-filter-section .btn {
+    min-height: 42px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 13px;
+}
+
+
+/* ==========================================================
+   06. TABELAS ADMINISTRATIVAS
+   ========================================================== */
+
+.beintern-table {
+    width: 100%;
+
+    font-size: 13px;
+}
+
+.beintern-table thead th {
+    padding: 14px 16px;
+
+    color: var(--beintern-text-secondary, var(--bs-secondary-color));
+
+    background: var(--beintern-bg-hover, var(--bs-tertiary-bg));
+
+    border-bottom: 1px solid var(
+        --beintern-border-color,
+        var(--bs-border-color)
+    );
+
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.beintern-table tbody td {
+    padding: 15px 16px;
+
+    color: var(--beintern-text-primary, var(--bs-body-color));
+
+    border-bottom: 1px solid var(
+        --beintern-border-color,
+        var(--bs-border-color)
+    );
+
+    vertical-align: middle;
+
+    transition: background-color 0.15s ease;
+}
+
+.beintern-table tbody tr:hover > td {
+    background: var(--beintern-bg-hover, var(--bs-tertiary-bg));
+}
+
+.beintern-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.beintern-table thead th:first-child,
+.beintern-table tbody td:first-child {
+    padding-left: 22px;
+}
+
+.beintern-table thead th:last-child,
+.beintern-table tbody td:last-child {
+    padding-right: 22px;
+}
+
+
+/* ==========================================================
+   07. AVATAR E IDENTIFICAÇÃO DOS UTILIZADORES
+   ========================================================== */
+
+.beintern-user-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+
+    flex-shrink: 0;
+    overflow: hidden;
+
+    color: #C52229;
+    background: #FCEBEC;
+    border-radius: 50%;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.beintern-user-avatar img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+.beintern-user-name {
+    display: block;
+
+    color: var(--beintern-text-primary, var(--bs-body-color));
+
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+
+    overflow-wrap: anywhere;
+}
+
+.beintern-user-name:hover {
+    color: #C52229;
+    text-decoration: underline;
+}
+
+.beintern-user-email {
+    margin-top: 3px;
+
+    color: var(--beintern-text-secondary, var(--bs-secondary-color));
+
+    font-size: 11px;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ==========================================================
+   08. INDICADORES DE ESTADO
+   ========================================================== */
+
+.beintern-table .badge {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 6px 9px;
+
+    border-radius: 6px;
+
+    font-size: 10px;
+    font-weight: 600;
+}
+
+
+/* ==========================================================
+   09. BOTÕES DE ACÇÃO DAS TABELAS
+   ========================================================== */
+
+.beintern-table .btn-sm {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 32px;
+    min-height: 32px;
+
+    padding: 5px;
+
+    border-radius: 6px;
+
+    font-size: 13px;
+}
+
+.beintern-table td form {
+    margin: 0;
+}
+
+
+/* ==========================================================
+   10. ESTADO VAZIO
+   ========================================================== */
+
+.beintern-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 48px 20px;
+
+    text-align: center;
+}
+
+.beintern-empty-state > i {
+    margin-bottom: 16px;
+
+    color: var(--beintern-text-secondary, var(--bs-secondary-color));
+
+    font-size: 44px;
+
+    opacity: 0.65;
+}
+
+.beintern-empty-state h3 {
+    margin-bottom: 8px;
+
+    color: var(--beintern-text-primary, var(--bs-body-color));
+
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.beintern-empty-state p {
+    max-width: 340px;
+
+    margin-bottom: 20px;
+
+    color: var(--beintern-text-secondary, var(--bs-secondary-color));
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* ==========================================================
+   11. RODAPÉ DAS TABELAS
+   ========================================================== */
+
+.beintern-table-footer {
+    padding: 16px 22px;
+
+    background: transparent;
+
+    border-top: 1px solid var(
+        --beintern-border-color,
+        var(--bs-border-color)
+    );
+}
+
+
+/* ==========================================================
+   12. PAGINAÇÃO
+   ========================================================== */
+
+.beintern-admin-body .pagination {
+    flex-wrap: wrap;
+
+    gap: 4px;
+    margin-bottom: 0;
+}
+
+.beintern-admin-body .page-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 34px;
+    min-height: 34px;
+
+    margin-left: 0;
+    padding: 6px 10px;
+
+    color: var(--beintern-text-primary, var(--bs-body-color));
+
+    background: var(--beintern-bg-card, var(--bs-body-bg));
+
+    border: 1px solid var(
+        --beintern-border-color,
+        var(--bs-border-color)
+    );
+
+    border-radius: 6px;
+
+    font-size: 12px;
+}
+
+.beintern-admin-body .page-link:hover {
+    color: #C52229;
+    background: #FCEBEC;
+    border-color: #FCEBEC;
+}
+
+.beintern-admin-body .page-item.active .page-link {
+    color: #FFFFFF;
+    background: #C52229;
+    border-color: #C52229;
+}
+
+.beintern-admin-body .page-item.disabled .page-link {
+    color: var(--bs-secondary-color);
+    background: var(--bs-tertiary-bg);
+    border-color: var(--bs-border-color);
+}
+
+
+/* ==========================================================
+   13. TEMA ESCURO
+   ========================================================== */
+
+[data-bs-theme="dark"] .beintern-card,
+[data-bs-theme="dark"] .beintern-stat-card {
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+}
+
+[data-bs-theme="dark"] .beintern-user-avatar {
+    color: #FF9699;
+    background: rgba(239, 48, 51, 0.18);
+}
+
+[data-bs-theme="dark"] .beintern-user-name:hover {
+    color: #FF9699;
+}
+
+[data-bs-theme="dark"] .beintern-admin-body .page-link:hover {
+    color: #FF9699;
+    background: rgba(239, 48, 51, 0.16);
+    border-color: rgba(239, 48, 51, 0.24);
+}
+
+[data-bs-theme="dark"] .beintern-admin-body .page-item.active .page-link {
+    color: #FFFFFF;
+    background: #B81F26;
+    border-color: #B81F26;
+}
+
+
+/* ==========================================================
+   14. RESPONSIVIDADE DOS COMPONENTES
+   ========================================================== */
+
+@media (max-width: 767.98px) {
+
+    .beintern-card-header,
+    .beintern-filter-section,
+    .beintern-table-footer {
+        padding: 16px;
+    }
+
+    .beintern-stat-card .card-body {
+        padding: 16px;
+    }
+
+    .beintern-stat-icon {
+        width: 46px;
+        height: 46px;
+
+        font-size: 20px;
+    }
+
+    .beintern-stat-value {
+        font-size: 24px;
+    }
+
+    .beintern-table thead th,
+    .beintern-table tbody td {
+        padding: 12px;
+    }
+
+    .beintern-table thead th:first-child,
+    .beintern-table tbody td:first-child {
+        padding-left: 16px;
+    }
+
+    .beintern-table thead th:last-child,
+    .beintern-table tbody td:last-child {
+        padding-right: 16px;
+    }
+
+    .beintern-table .btn-sm {
+        min-width: 40px;
+        min-height: 40px;
+    }
+
+    .beintern-empty-state {
+        padding: 32px 16px;
+    }
+
+}
+
+
+/* ==========================================================
+   15. ACESSIBILIDADE
+   ========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .beintern-stat-card,
+    .beintern-table tbody td,
+    .beintern-admin-body .beintern-btn-primary {
+        transition: none;
+    }
+
+    .beintern-stat-card:hover {
+        transform: none;
+    }
+
+}
+
+/* ==========================================================
+   16. DIMENSIONAMENTO E RESPONSIVIDADE DAS TABELAS
+   ========================================================== */
+
+.beintern-admin-main,
+.beintern-admin-content,
+.beintern-module-content {
+    min-width: 0;
+}
+
+
+/* Área de deslocamento horizontal */
+
+.beintern-card > .table-responsive {
+    width: 100%;
+    max-width: 100%;
+
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+
+/* Estrutura da tabela */
+
+.beintern-table {
+    width: 100%;
+    min-width: 1050px;
+
+    table-layout: auto;
+}
+
+
+/* Cabeçalhos */
+
+.beintern-table thead th {
+    white-space: nowrap;
+
+    padding: 14px 16px;
+
+    vertical-align: middle;
+}
+
+
+/* Células */
+
+.beintern-table tbody td {
+    padding: 14px 16px;
+
+    vertical-align: middle;
+    white-space: nowrap;
+
+    background-color: var(
+        --beintern-bg-card,
+        var(--bs-body-bg)
+    );
+}
+
+
+/* Coluna de identificação */
+
+.beintern-table th:first-child,
+.beintern-table td:first-child {
+    min-width: 280px;
+}
+
+
+/* Nome do utilizador */
+
+.beintern-user-name {
+    display: block;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    white-space: nowrap;
+    overflow-wrap: normal;
+    word-break: normal;
+}
+
+
+/* Endereço de e-mail */
+
+.beintern-user-email {
+    display: block;
+
+    margin-top: 3px;
+
+    font-size: 12px;
+
+    white-space: nowrap;
+    overflow-wrap: normal;
+    word-break: normal;
+}
+
+
+/* Avatar */
+
+.beintern-user-avatar {
+    width: 40px;
+    height: 40px;
+
+    flex-shrink: 0;
+}
+
+
+/* Indicadores de estado e perfil */
+
+.beintern-table .badge {
+    white-space: nowrap;
+
+    font-size: 11px;
+}
+
+
+/* Coluna de acções */
+
+.beintern-table th:last-child,
+.beintern-table td:last-child {
+    min-width: 115px;
+}
+
+.beintern-table td:last-child .d-flex {
+    flex-wrap: nowrap;
+}
+
+
+/* Estado vazio */
+
+.beintern-table td[colspan] {
+    white-space: normal;
+}
+
+
+/* Barra de deslocamento horizontal */
+
+.beintern-card > .table-responsive::-webkit-scrollbar {
+    height: 7px;
+}
+
+.beintern-card > .table-responsive::-webkit-scrollbar-track {
+    background: var(
+        --beintern-bg-hover,
+        var(--bs-tertiary-bg)
+    );
+}
+
+.beintern-card > .table-responsive::-webkit-scrollbar-thumb {
+    background: #AEB7C5;
+
+    border-radius: 10px;
+}
+/* ==========================================================
+   BeIntern — MODAL GLOBAL DE CONFIRMAÇÃO
+   ========================================================== */
+
+.beintern-confirmation-modal {
+    color: var(--beintern-text-primary, #202438);
+    background: var(--beintern-bg-card, #FFFFFF);
+
+    border: 1px solid var(--beintern-border-color, #E2E6ED);
+    border-radius: 16px;
+
+    box-shadow: 0 16px 48px rgba(32, 36, 56, 0.18);
+    overflow: hidden;
+}
+
+.beintern-confirmation-modal .modal-header {
+    padding: 16px 20px 0;
+}
+
+.beintern-confirmation-modal .modal-body {
+    padding: 12px 24px 24px;
+}
+
+.beintern-confirmation-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 72px;
+    height: 72px;
+
+    border-radius: 50%;
+
+    font-size: 32px;
+    line-height: 1;
+}
+
+#beinternConfirmationTitle {
+    color: var(--beintern-text-primary, #202438);
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+#beinternConfirmationMessage {
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+#beinternConfirmationRecord {
+    padding: 16px;
+    overflow-wrap: anywhere;
+}
+
+#beinternConfirmationRecordName {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#beinternConfirmationRecordDetails {
+    margin-top: 4px;
+    font-size: 12px;
+}
+
+#beinternConfirmationWarning {
+    border-radius: 8px;
+    font-size: 12px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.beintern-confirmation-modal .modal-footer {
+    padding: 16px 24px 24px;
+
+    border-top: 1px solid
+        var(--beintern-border-color, #E2E6ED);
+
+    gap: 10px;
+}
+
+.beintern-confirmation-modal .modal-footer .btn {
+    min-height: 42px;
+    margin: 0;
+
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.beintern-confirmation-modal .btn-danger {
+    --bs-btn-bg: #EF3033;
+    --bs-btn-border-color: #EF3033;
+    --bs-btn-hover-bg: #C52229;
+    --bs-btn-hover-border-color: #C52229;
+    --bs-btn-active-bg: #B91C24;
+    --bs-btn-active-border-color: #B91C24;
+    --bs-btn-disabled-bg: #EF3033;
+    --bs-btn-disabled-border-color: #EF3033;
+}
+
+
+/* ==========================================================
+   MODAL DE CONFIRMAÇÃO — TEMA ESCURO
+   ========================================================== */
+
+[data-bs-theme="dark"] .beintern-confirmation-modal {
+    color: var(--beintern-text-primary, #F1F3F8);
+    background: var(--beintern-bg-card, #202438);
+    border-color: var(--beintern-border-color, #363B50);
+
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.35);
+}
+
+
+/* ==========================================================
+   MODAL DE CONFIRMAÇÃO — RESPONSIVIDADE
+   ========================================================== */
+
+@media (max-width: 575.98px) {
+
+    #beinternConfirmationModal .modal-dialog {
+        margin: 16px;
+    }
+
+    .beintern-confirmation-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 26px;
+    }
+
+    #beinternConfirmationTitle {
+        font-size: 18px;
+    }
+
+    .beintern-confirmation-modal .modal-body {
+        padding: 12px 20px 20px;
+    }
+
+    .beintern-confirmation-modal .modal-footer {
+        padding: 16px 20px 20px;
+    }
+
+    .beintern-confirmation-modal .modal-footer .btn {
+        flex: 1 1 100% !important;
+    }
+}
+/* ==========================================================
+   BeIntern — PESQUISA DINÂMICA GLOBAL
+   ========================================================== */
+
+
+/* 01. Área de pesquisa */
+
+[data-live-search] {
+    position: relative;
+    min-width: 0;
+}
+
+
+/* 02. Campo de pesquisa */
+
+[data-search-input] {
+    min-height: 42px;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+[data-search-input]:focus {
+    border-color: #EF3033;
+    box-shadow: 0 0 0 3px rgba(239, 48, 51, 0.12);
+}
+
+
+/* 03. Área dos resultados */
+
+[data-search-results] {
+    position: relative;
+    min-width: 0;
+
+    transition: opacity 0.2s ease;
+}
+
+
+/* 04. Estado de carregamento */
+
+.beintern-search-loading {
+    opacity: 0.55;
+    pointer-events: none;
+    cursor: progress;
+}
+
+
+/* 05. Indicador de pesquisa */
+
+.beintern-search-indicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 8px 12px;
+    margin-bottom: 12px;
+
+    color: var(--beintern-text-secondary, #6D7C8D);
+    background: var(--beintern-bg-hover, #F4F5F8);
+
+    border: 1px solid var(--beintern-border-color, #E2E6ED);
+    border-radius: 8px;
+
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.beintern-search-indicator .spinner-border {
+    width: 16px;
+    height: 16px;
+
+    color: #EF3033;
+
+    border-width: 2px;
+    flex-shrink: 0;
+}
+
+
+/* 06. Mensagens de erro */
+
+[data-search-error] {
+    margin-bottom: 12px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+
+/* 07. Botão de limpeza da pesquisa */
+
+[data-search-reset] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    transition:
+        color 0.2s ease,
+        background-color 0.2s ease;
+}
+
+
+/* ==========================================================
+   PESQUISA DINÂMICA — TEMA ESCURO
+   ========================================================== */
+
+[data-bs-theme="dark"] [data-search-input]:focus {
+    border-color: #FF8588;
+    box-shadow: 0 0 0 3px rgba(239, 48, 51, 0.20);
+}
+
+[data-bs-theme="dark"] .beintern-search-indicator .spinner-border {
+    color: #FF8588;
+}
+
+
+/* ==========================================================
+   PESQUISA DINÂMICA — RESPONSIVIDADE
+   ========================================================== */
+
+@media (max-width: 767.98px) {
+
+    [data-search-input] {
+        min-height: 44px;
+        font-size: 16px;
+    }
+
+    [data-search-reset] {
+        min-height: 40px;
+    }
+
+    .beintern-search-indicator {
+        font-size: 11px;
+    }
+
+}
+
+
+/* ==========================================================
+   PESQUISA DINÂMICA — ACESSIBILIDADE
+   ========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    [data-search-input],
+    [data-search-results],
+    [data-search-reset] {
+        transition: none;
+    }
+
+}
+
+
+/* ==================================================
+   SGS​​R — SELECTOR VISUAL DE ÍCONES
+================================================== */
+
+.beintern-icon-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
+    gap: 12px;
+}
+
+
+/* Card do ícone */
+
+.beintern-icon-option {
+    position: relative;
+    min-width: 0;
+}
+
+.beintern-icon-card {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    width: 100%;
+    height: 100%;
+    min-height: 112px;
+
+    padding: 20px 8px 14px;
+
+    background-color: var(--bs-body-bg);
+
+    border: 1px solid var(--bs-border-color);
+    border-radius: 12px;
+
+    cursor: pointer;
+    user-select: none;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+
+/* Representação visual */
+
+.beintern-icon-symbol {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+
+    border-radius: 10px;
+
+    background-color: var(--bs-tertiary-bg);
+    color: var(--bs-secondary-color);
+
+    font-size: 1.5rem;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+
+/* Designação */
+
+.beintern-icon-label {
+    display: block;
+
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.4;
+
+    text-align: center;
+
+    color: var(--bs-secondary-color);
+}
+
+
+/* Indicador de selecção */
+
+.beintern-icon-selection {
+    position: absolute;
+    top: 7px;
+    right: 9px;
+
+    color: #EF3033;
+    font-size: 0.85rem;
+
+    opacity: 0;
+
+    transition: opacity 0.2s ease;
+}
+
+
+/* Estado hover */
+
+.beintern-icon-card:hover {
+    border-color: #EF3033;
+
+    background-color: rgba(239, 48, 51, 0.025);
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.beintern-icon-card:hover .beintern-icon-symbol {
+    color: #EF3033;
+
+    background-color: rgba(239, 48, 51, 0.08);
+}
+
+
+/* Estado seleccionado */
+
+.beintern-icon-option .btn-check:checked
++ .beintern-icon-card {
+    border-color: #EF3033;
+
+    background-color: rgba(239, 48, 51, 0.05);
+
+    box-shadow: 0 0 0 1px #EF3033;
+}
+
+.beintern-icon-option .btn-check:checked
++ .beintern-icon-card .beintern-icon-symbol {
+    background-color: rgba(239, 48, 51, 0.12);
+
+    color: #EF3033;
+}
+
+.beintern-icon-option .btn-check:checked
++ .beintern-icon-card .beintern-icon-label {
+    color: #EF3033;
+
+    font-weight: 600;
+}
+
+.beintern-icon-option .btn-check:checked
++ .beintern-icon-card .beintern-icon-selection {
+    opacity: 1;
+}
+
+
+/* Acessibilidade por teclado */
+
+.beintern-icon-option .btn-check:focus-visible
++ .beintern-icon-card {
+    outline: 3px solid rgba(239, 48, 51, 0.35);
+    outline-offset: 3px;
+}
+
+
+/* ==================================================
+   TEMA ESCURO
+================================================== */
+
+[data-bs-theme="dark"] .beintern-icon-card {
+    background-color: var(--bs-tertiary-bg);
+
+    border-color: var(--bs-border-color);
+}
+
+[data-bs-theme="dark"] .beintern-icon-symbol {
+    background-color: var(--bs-body-bg);
+}
+
+[data-bs-theme="dark"] .beintern-icon-card:hover,
+[data-bs-theme="dark"] .beintern-icon-option
+.btn-check:checked + .beintern-icon-card {
+    background-color: rgba(239, 48, 51, 0.1);
+
+    border-color: #FF777A;
+}
+
+[data-bs-theme="dark"] .beintern-icon-option
+.btn-check:checked + .beintern-icon-card
+.beintern-icon-symbol,
+
+[data-bs-theme="dark"] .beintern-icon-option
+.btn-check:checked + .beintern-icon-card
+.beintern-icon-label,
+
+[data-bs-theme="dark"] .beintern-icon-selection {
+    color: #FF999B;
+}
+
+
+/* ==================================================
+   RESPONSIVIDADE
+================================================== */
+
+@media (max-width: 575.98px) {
+    .beintern-icon-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 10px;
+    }
+
+    .beintern-icon-card {
+        min-height: 100px;
+
+        padding: 16px 8px 12px;
+    }
+}
+
+
+/* Preferência por movimento reduzido */
+
+@media (prefers-reduced-motion: reduce) {
+    .beintern-icon-card,
+    .beintern-icon-symbol,
+    .beintern-icon-selection {
+        transition: none;
+    }
+
+    .beintern-icon-card:hover {
+        transform: none;
+    }
+}
+
+
+/* ==========================================================
+   BEMEETING — PADRÃO GLOBAL DE BOTÕES
+   ========================================================== */
+
+.beintern-admin-body .beintern-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 40px;
+    padding: 9px 16px;
+
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-decoration: none;
+
+    vertical-align: middle;
+    white-space: nowrap;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.beintern-admin-body .beintern-btn:hover {
+    text-decoration: none;
+}
+
+.beintern-admin-body .beintern-btn:focus-visible {
+    outline: 2px solid #4B58CD;
+    outline-offset: 3px;
+}
+
+.beintern-admin-body .beintern-btn:disabled,
+.beintern-admin-body .beintern-btn[aria-disabled="true"] {
+    opacity: 0.55;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* Cabeçalhos com fundo escuro */
+
+.beintern-admin-body .beintern-btn--header {
+    --bs-btn-color: #FFFFFF;
+    --bs-btn-border-color: rgba(255, 255, 255, 0.85);
+    --bs-btn-bg: transparent;
+
+    --bs-btn-hover-color: #202438;
+    --bs-btn-hover-bg: #FFFFFF;
+    --bs-btn-hover-border-color: #FFFFFF;
+
+    --bs-btn-active-color: #202438;
+    --bs-btn-active-bg: #F1F3F8;
+    --bs-btn-active-border-color: #F1F3F8;
+
+    --bs-btn-disabled-color: #FFFFFF;
+    --bs-btn-disabled-border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* Botões secundários */
+
+.beintern-admin-body .beintern-btn--secondary {
+    --bs-btn-color: var(--bs-body-color);
+    --bs-btn-border-color: var(--bs-border-color);
+    --bs-btn-bg: transparent;
+
+    --bs-btn-hover-color: var(--bs-body-color);
+    --bs-btn-hover-bg: var(--bs-tertiary-bg);
+    --bs-btn-hover-border-color: var(--bs-border-color);
+}
+
+/* Botões de perigo */
+
+.beintern-admin-body .beintern-btn--danger {
+    --bs-btn-color: var(--bs-danger);
+    --bs-btn-border-color: var(--bs-danger);
+    --bs-btn-bg: transparent;
+
+    --bs-btn-hover-color: #FFFFFF;
+    --bs-btn-hover-bg: var(--bs-danger);
+    --bs-btn-hover-border-color: var(--bs-danger);
+}
+
+/* Tamanhos */
+
+.beintern-admin-body .beintern-btn--sm {
+    min-height: 32px;
+    padding: 5px 10px;
+    font-size: 12px;
+}
+
+.beintern-admin-body .beintern-btn--lg {
+    min-height: 46px;
+    padding: 11px 20px;
+    font-size: 14px;
+}
+
+/* Ícones */
+
+.beintern-admin-body .beintern-btn > .bi {
+    line-height: 1;
+}
+
+/* Responsividade */
+
+@media (max-width: 575.98px) {
+    .beintern-admin-body .beintern-btn {
+        max-width: 100%;
+        white-space: normal;
+        text-align: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .beintern-admin-body .beintern-btn {
+        transition: none;
+    }
+}
+
+/* ==========================================================
+   BEMEETING — BOTÕES COM BORDAS PADRONIZADAS
+   ========================================================== */
+
+.beintern-btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 40px;
+    padding: 9px 18px;
+
+    color: #FFFFFF;
+    background-color: transparent;
+
+    border: 1.5px solid #FFFFFF;
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    transition: all 0.2s ease;
+}
+
+.beintern-btn-outline:hover {
+    color: #202438;
+    background-color: #FFFFFF;
+    border-color: #FFFFFF;
+}
+
+.beintern-btn-outline:focus-visible {
+    outline: 2px solid #FFFFFF;
+    outline-offset: 3px;
+}
+
+
+/* ==========================================================
+   BEMEETING — BOTÕES GLOBAIS DOS CABEÇALHOS
+   ========================================================== */
+
+.beintern-page-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Padronização de botões e links */
+
+.beintern-page-actions .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 40px;
+    padding: 9px 18px;
+
+    color: #FFFFFF;
+    background: transparent;
+
+    border: 1.5px solid rgba(255, 255, 255, 0.9);
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-decoration: none;
+
+    white-space: nowrap;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+/* Efeito ao passar o rato */
+
+.beintern-page-actions .btn:hover {
+    color: #202438;
+    background: #FFFFFF;
+    border-color: #FFFFFF;
+    text-decoration: none;
+}
+
+/* Navegação por teclado */
+
+.beintern-page-actions .btn:focus-visible {
+    outline: 2px solid #FFFFFF;
+    outline-offset: 3px;
+}
+
+/* Botões desactivados */
+
+.beintern-page-actions .btn:disabled,
+.beintern-page-actions .btn[aria-disabled="true"] {
+    opacity: 0.55;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* Ícones */
+
+.beintern-page-actions .btn i {
+    font-size: 15px;
+    line-height: 1;
+}
+
+/* Responsividade */
+
+@media (max-width: 575.98px) {
+    .beintern-page-actions {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .beintern-page-actions .btn {
+        max-width: 100%;
+        white-space: normal;
+        text-align: center;
+    }
+}
+
+/* Acessibilidade */
+
+@media (prefers-reduced-motion: reduce) {
+    .beintern-page-actions .btn {
+        transition: none;
+    }
+}
+
+
+/* ==========================================================
+   BEMEETING — INDICADORES DOS CABEÇALHOS
+   ========================================================== */
+
+.beintern-page-actions .beintern-header-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 40px;
+    padding: 9px 18px;
+
+    color: #FFFFFF;
+    background-color: transparent;
+
+    border: 1.5px solid rgba(255, 255, 255, 0.9);
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+
+    white-space: nowrap;
+}
+
+.beintern-page-actions .beintern-header-badge i {
+    font-size: 15px;
+    line-height: 1;
+}
+
+@media (max-width: 575.98px) {
+    .beintern-page-actions .beintern-header-badge {
+        max-width: 100%;
+        white-space: normal;
+        text-align: center;
+    }
+}
+
+
+/* ==========================================================
+   17. BEMEETING — FORMULÁRIO DE RESERVAS
+   ========================================================== */
+
+.beintern-reservation-form {
+    --reservation-primary: var(--beintern-primary, #EF3033);
+    --reservation-primary-rgb: var(--beintern-primary-rgb, 239, 48, 51);
+
+    --reservation-surface: var(--beintern-bg-card, var(--bs-body-bg));
+    --reservation-surface-hover: var(--beintern-bg-hover, var(--bs-tertiary-bg));
+
+    --reservation-border: var(--beintern-border-color, var(--beintern-border, var(--bs-border-color)));
+
+    --reservation-text: var(--beintern-text-primary, var(--bs-body-color));
+    --reservation-text-secondary: var(--beintern-text-secondary, var(--bs-secondary-color));
+
+    min-width: 0;
+}
+
+
+/* ==========================================================
+   17.01. CARTÕES E CABEÇALHOS
+   ========================================================== */
+
+.beintern-reservation-form .beintern-card {
+    background: var(--reservation-surface);
+    border: 1px solid var(--reservation-border);
+    border-radius: 12px;
+}
+
+.beintern-reservation-form .beintern-card-header {
+    padding: 20px 22px;
+    background: transparent;
+    border-bottom: 1px solid var(--reservation-border);
+}
+
+.beintern-reservation-form .beintern-card-title {
+    display: flex;
+    align-items: center;
+
+    margin: 0;
+
+    color: var(--reservation-text);
+
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.beintern-reservation-form .beintern-card-title > i {
+    color: var(--reservation-primary);
+    font-size: 18px;
+}
+
+.beintern-reservation-form .beintern-card-description {
+    margin-top: 6px;
+
+    color: var(--reservation-text-secondary);
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+/* ==========================================================
+   17.02. CAMPOS DO FORMULÁRIO
+   ========================================================== */
+
+.beintern-reservation-form .form-label {
+    margin-bottom: 7px;
+
+    color: var(--reservation-text);
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.beintern-reservation-form .form-control,
+.beintern-reservation-form .form-select {
+    min-height: 42px;
+
+    color: var(--reservation-text);
+    background-color: var(--reservation-surface);
+
+    border: 1px solid var(--reservation-border);
+    border-radius: 8px;
+
+    font-size: 13px;
+}
+
+.beintern-reservation-form .form-control::placeholder {
+    color: var(--reservation-text-secondary);
+    opacity: 0.8;
+}
+
+.beintern-reservation-form .form-control:focus,
+.beintern-reservation-form .form-select:focus {
+    border-color: var(--reservation-primary);
+
+    box-shadow: 0 0 0 3px
+        rgba(var(--reservation-primary-rgb), 0.12);
+}
+
+.beintern-reservation-form textarea.form-control {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.beintern-reservation-form .form-control.is-invalid,
+.beintern-reservation-form .form-select.is-invalid {
+    border-color: var(--bs-form-invalid-border-color);
+}
+
+.beintern-reservation-form .form-control.is-invalid:focus,
+.beintern-reservation-form .form-select.is-invalid:focus {
+    box-shadow: 0 0 0 3px rgba(239, 48, 51, 0.15);
+}
+
+.beintern-reservation-form .invalid-feedback {
+    font-size: 12px;
+}
+
+.beintern-reservation-form .input-group-text {
+    justify-content: center;
+
+    min-width: 42px;
+
+    color: var(--reservation-text-secondary);
+    background: var(--reservation-surface-hover);
+
+    border-color: var(--reservation-border);
+    border-radius: 8px;
+
+    font-size: 15px;
+}
+
+
+/* ==========================================================
+   17.03. SELECTOR DE MODALIDADE
+   ========================================================== */
+
+.beintern-reservation-form .beintern-modality-card {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    height: 100%;
+    min-height: 135px;
+
+    padding: 16px;
+
+    color: var(--reservation-text);
+    background-color: var(--reservation-surface);
+
+    border: 1px solid var(--reservation-border);
+    border-radius: 12px;
+
+    cursor: pointer;
+    user-select: none;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+
+/* Estado hover */
+
+.beintern-reservation-form .beintern-modality-card:hover {
+    border-color: var(--reservation-primary);
+
+    background-color: rgba(
+        var(--reservation-primary-rgb),
+        0.035
+    );
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 4px 12px rgba(32, 36, 56, 0.06);
+}
+
+
+/* Estado seleccionado */
+
+.beintern-reservation-form
+.btn-check:checked + .beintern-modality-card {
+    border-color: var(--reservation-primary);
+
+    background-color: rgba(
+        var(--reservation-primary-rgb),
+        0.065
+    );
+
+    box-shadow: 0 0 0 1px var(--reservation-primary);
+}
+
+
+/* Navegação por teclado */
+
+.beintern-reservation-form
+.btn-check:focus-visible + .beintern-modality-card {
+    outline: 3px solid rgba(
+        var(--reservation-primary-rgb),
+        0.35
+    );
+
+    outline-offset: 3px;
+}
+
+
+/* ==========================================================
+   17.04. ÍCONES DAS MODALIDADES
+   ========================================================== */
+
+.beintern-reservation-form .beintern-modality-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+
+    flex-shrink: 0;
+
+    color: var(--reservation-text-secondary);
+    background-color: var(--reservation-surface-hover);
+
+    border-radius: 10px;
+
+    font-size: 21px;
+    line-height: 1;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.beintern-reservation-form
+.beintern-modality-card:hover .beintern-modality-icon,
+
+.beintern-reservation-form
+.btn-check:checked + .beintern-modality-card
+.beintern-modality-icon {
+    color: var(--reservation-primary);
+
+    background-color: rgba(
+        var(--reservation-primary-rgb),
+        0.12
+    );
+}
+
+
+/* ==========================================================
+   17.05. INDICADOR DE SELECÇÃO
+   ========================================================== */
+
+.beintern-reservation-form .beintern-modality-indicator {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 20px;
+    height: 20px;
+
+    flex-shrink: 0;
+
+    color: var(--reservation-primary);
+
+    border: 1px solid var(--reservation-border);
+    border-radius: 50%;
+}
+
+.beintern-reservation-form .beintern-modality-indicator > i {
+    display: none;
+}
+
+.beintern-reservation-form
+.btn-check:checked + .beintern-modality-card
+.beintern-modality-indicator {
+    border-color: transparent;
+}
+
+.beintern-reservation-form
+.btn-check:checked + .beintern-modality-card
+.beintern-modality-indicator > i {
+    display: inline-block;
+    font-size: 20px;
+    line-height: 1;
+}
+
+
+/* ==========================================================
+   17.06. TÍTULOS E DESCRIÇÕES DAS MODALIDADES
+   ========================================================== */
+
+.beintern-reservation-form .beintern-modality-title {
+    display: block;
+
+    margin-bottom: 4px;
+
+    color: var(--reservation-text);
+
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.beintern-reservation-form .beintern-modality-description {
+    display: block;
+
+    color: var(--reservation-text-secondary);
+
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.6;
+}
+
+
+/* ==========================================================
+   17.07. INFORMAÇÕES CONTEXTUAIS
+   ========================================================== */
+
+.beintern-reservation-form .beintern-form-information {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 10px;
+
+    padding: 12px 14px;
+
+    color: var(--reservation-text-secondary);
+    background-color: var(--reservation-surface-hover);
+
+    border: 1px solid var(--reservation-border);
+    border-radius: 8px;
+
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.beintern-reservation-form .beintern-form-information > i {
+    flex-shrink: 0;
+
+    color: var(--reservation-primary);
+
+    font-size: 16px;
+}
+
+.beintern-reservation-form
+.beintern-form-information .fw-semibold {
+    color: var(--reservation-text);
+    font-weight: 600;
+}
+
+
+/* ==========================================================
+   17.08. INTEGRAÇÃO GOOGLE
+   ========================================================== */
+
+.beintern-reservation-form .beintern-integration-item {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    height: 100%;
+    min-height: 84px;
+
+    padding: 16px;
+
+    color: var(--reservation-text);
+    background-color: var(--reservation-surface);
+
+    border: 1px solid var(--reservation-border);
+    border-radius: 10px;
+}
+
+.beintern-reservation-form
+.beintern-integration-item .flex-grow-1 {
+    min-width: 0;
+}
+
+.beintern-reservation-form
+.beintern-integration-item .fw-semibold {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.beintern-reservation-form
+.beintern-integration-item small {
+    display: block;
+
+    margin-top: 4px;
+
+    color: var(--reservation-text-secondary);
+
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.beintern-reservation-form
+.beintern-integration-item .badge {
+    padding: 6px 9px;
+
+    border-radius: 6px;
+
+    font-size: 11px;
+    font-weight: 600;
+}
+
+
+/* ==========================================================
+   17.09. RESUMO DA RESERVA
+   ========================================================== */
+
+.beintern-reservation-form
+.beintern-reservation-summary-item {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    height: 100%;
+    min-height: 84px;
+
+    padding: 14px 16px;
+
+    background-color: var(--reservation-surface-hover);
+
+    border: 1px solid var(--reservation-border);
+    border-radius: 8px;
+}
+
+.beintern-reservation-form
+.beintern-reservation-summary-item small {
+    display: block;
+
+    margin-bottom: 6px;
+
+    color: var(--reservation-text-secondary);
+
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.beintern-reservation-form
+.beintern-reservation-summary-item .fw-semibold {
+    color: var(--reservation-text);
+
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ==========================================================
+   17.10. BOTÕES E ACÇÕES
+   ========================================================== */
+
+.beintern-reservation-form .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 6px;
+
+    min-height: 42px;
+    padding: 10px 18px;
+
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+/* ==========================================================
+   17.11. TEMA ESCURO
+   ========================================================== */
+
+[data-bs-theme="dark"]
+.beintern-reservation-form .beintern-modality-card {
+    background-color: var(--reservation-surface-hover);
+}
+
+[data-bs-theme="dark"]
+.beintern-reservation-form .beintern-modality-card:hover,
+
+[data-bs-theme="dark"]
+.beintern-reservation-form
+.btn-check:checked + .beintern-modality-card {
+    background-color: rgba(
+        var(--reservation-primary-rgb),
+        0.12
+    );
+
+    border-color: var(--reservation-primary);
+}
+
+[data-bs-theme="dark"]
+.beintern-reservation-form .beintern-modality-icon {
+    background-color: var(--reservation-surface);
+}
+
+[data-bs-theme="dark"]
+.beintern-reservation-form
+.btn-check:checked + .beintern-modality-card
+.beintern-modality-icon {
+    background-color: rgba(
+        var(--reservation-primary-rgb),
+        0.18
+    );
+}
+
+
+/* ==========================================================
+   17.12. RESPONSIVIDADE
+   ========================================================== */
+
+@media (max-width: 767.98px) {
+
+    .beintern-reservation-form .beintern-card-header {
+        padding: 16px;
+    }
+
+    .beintern-reservation-form .beintern-modality-card {
+        min-height: 120px;
+        padding: 14px;
+    }
+
+    .beintern-reservation-form .beintern-integration-item {
+        padding: 14px;
+    }
+
+    .beintern-reservation-form
+    .beintern-reservation-summary-item {
+        padding: 12px;
+    }
+
+}
+
+@media (max-width: 575.98px) {
+
+    .beintern-reservation-form .beintern-modality-card {
+        min-height: auto;
+    }
+
+    .beintern-reservation-form .beintern-integration-item {
+        gap: 10px;
+    }
+
+    .beintern-reservation-form .beintern-modality-title {
+        font-size: 13px;
+    }
+
+    .beintern-reservation-form .btn {
+        max-width: 100%;
+        white-space: normal;
+    }
+
+}
+
+
+/* ==========================================================
+   17.13. ACESSIBILIDADE
+   ========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .beintern-reservation-form .beintern-modality-card,
+    .beintern-reservation-form .beintern-modality-icon {
+        transition: none;
+    }
+
+    .beintern-reservation-form .beintern-modality-card:hover {
+        transform: none;
+    }
+
+}

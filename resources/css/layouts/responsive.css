@@ -1,0 +1,526 @@
+/* ==========================================================
+   BeIntern — SISTEMA DE GESTÃO DE ESTÁGIOS COMUNITÁRIOS
+   Responsividade global da aplicação
+   ========================================================== */
+
+
+/* ==========================================================
+   01. CONFIGURAÇÕES GERAIS
+   ========================================================== */
+
+.beintern-sidebar-backdrop {
+    display: none;
+}
+
+#beintern-sidebar-close {
+    display: none;
+}
+
+.beintern-admin-main,
+.beintern-admin-content,
+.beintern-module-content {
+    min-width: 0;
+}
+
+.beintern-module-content .card {
+    min-width: 0;
+}
+
+.beintern-module-content img {
+    max-width: 100%;
+}
+
+.beintern-module-content .table-responsive {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+
+/* ==========================================================
+   02. MONITORES DE GRANDES DIMENSÕES
+   A partir de 1400px
+   ========================================================== */
+
+@media (min-width: 1400px) {
+
+    .beintern-admin-body {
+        --beintern-sidebar-width: 280px;
+        --beintern-layout-padding: 32px;
+        --beintern-layout-gap: 28px;
+    }
+
+}
+
+
+/* ==========================================================
+   03. COMPUTADORES DESKTOP
+   Entre 1200px e 1399px
+   ========================================================== */
+
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+
+    .beintern-admin-body {
+        --beintern-sidebar-width: 260px;
+        --beintern-layout-padding: 24px;
+        --beintern-layout-gap: 24px;
+    }
+
+}
+
+
+/* ==========================================================
+   04. COMPUTADORES PORTÁTEIS
+   Entre 992px e 1199px
+   ========================================================== */
+
+@media (min-width: 992px) and (max-width: 1199.98px) {
+
+    .beintern-admin-body {
+        --beintern-sidebar-width: 230px;
+        --beintern-layout-padding: 20px;
+        --beintern-layout-gap: 18px;
+    }
+
+    .beintern-sidebar-link {
+        gap: 8px;
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    .beintern-page-header {
+        padding: 20px;
+    }
+
+    .beintern-page-title {
+        font-size: 22px;
+    }
+
+    .beintern-page-description {
+        font-size: 12px;
+    }
+
+}
+
+
+/* ==========================================================
+   05. TABLETS E DISPOSITIVOS MÓVEIS
+   Inferior a 992px
+   ========================================================== */
+
+@media (max-width: 991.98px) {
+
+    .beintern-admin-body {
+        --beintern-layout-padding: 18px;
+        --beintern-layout-gap: 16px;
+        --beintern-navbar-height: 68px;
+    }
+
+    /* Estrutura principal */
+
+    .beintern-admin-shell {
+        grid-template-columns: minmax(0, 1fr);
+        padding-top: 8px;
+    }
+
+    .beintern-admin-main {
+        width: 100%;
+        min-width: 0;
+    }
+
+    /* Fundo institucional */
+
+    .beintern-admin-background {
+        height: 220px;
+    }
+
+    /* Menu lateral recolhível */
+
+    .beintern-sidebar {
+        position: fixed;
+
+        top: 0;
+        bottom: 0;
+        left: 0;
+
+        width: 290px;
+        max-width: 85vw;
+
+        height: 100vh;
+        height: 100dvh;
+        max-height: none;
+
+        border-radius: 0 12px 12px 0;
+
+        z-index: 1045;
+
+        visibility: hidden;
+        transform: translateX(-105%);
+
+        transition:
+            transform 0.25s ease,
+            visibility 0.25s ease;
+    }
+
+    .beintern-sidebar-open .beintern-sidebar {
+        visibility: visible;
+        transform: translateX(0);
+    }
+
+    .beintern-sidebar-navigation {
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+
+    /* Sobreposição do menu */
+
+    .beintern-sidebar-backdrop {
+        display: block;
+
+        position: fixed;
+        inset: 0;
+
+        background: rgba(15, 18, 30, 0.55);
+
+        z-index: 1040;
+
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+
+        transition:
+            opacity 0.25s ease,
+            visibility 0.25s ease;
+    }
+
+    .beintern-sidebar-open .beintern-sidebar-backdrop {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+    }
+
+    body.beintern-sidebar-open {
+        overflow: hidden;
+    }
+
+    /* Botões do menu */
+
+    .beintern-navbar-menu-toggle {
+        display: inline-flex;
+    }
+
+    #beintern-sidebar-close {
+        display: inline-flex;
+
+        position: absolute;
+        top: 12px;
+        right: 12px;
+
+        align-items: center;
+        justify-content: center;
+
+        width: 34px;
+        height: 34px;
+
+        z-index: 1;
+
+        color: var(--beintern-text-secondary);
+        background: transparent;
+
+        border: 0;
+        border-radius: 8px;
+
+        cursor: pointer;
+    }
+
+    #beintern-sidebar-close:hover {
+        background: var(--beintern-bg-hover);
+    }
+
+    /* Cabeçalho dos módulos */
+
+    .beintern-page-header {
+        margin-top: 100px;
+        padding: 20px;
+    }
+
+    .beintern-page-title {
+        font-size: 22px;
+    }
+
+    .beintern-page-description {
+        font-size: 13px;
+    }
+
+    /* Formulários e conteúdo */
+
+    .beintern-module-content .card-body {
+        min-width: 0;
+    }
+
+    .beintern-module-content .form-control,
+    .beintern-module-content .form-select {
+        max-width: 100%;
+    }
+
+}
+
+
+/* ==========================================================
+   06. TELEMÓVEIS
+   Inferior a 768px
+   ========================================================== */
+
+@media (max-width: 767.98px) {
+
+    .beintern-admin-body {
+        --beintern-layout-padding: 14px;
+        --beintern-layout-gap: 12px;
+        --beintern-navbar-height: 64px;
+        --beintern-layout-radius: 10px;
+    }
+
+    /* Navbar */
+
+    .beintern-navbar {
+        gap: 8px;
+    }
+
+    .beintern-navbar-brand {
+        min-width: 0;
+        gap: 8px;
+    }
+
+    .beintern-navbar-brand-icon {
+        width: 38px;
+        height: 38px;
+        font-size: 19px;
+    }
+
+    .beintern-navbar-brand-title {
+        font-size: 19px;
+    }
+
+    .beintern-navbar-brand-subtitle {
+        display: none;
+    }
+
+    .beintern-navbar-actions {
+        gap: 4px;
+    }
+
+    .beintern-navbar-action,
+    .beintern-navbar-menu-toggle,
+    .beintern-navbar .beintern-theme-toggle {
+        width: 34px;
+        height: 34px;
+        font-size: 16px;
+    }
+
+    .beintern-navbar-divider {
+        display: none;
+    }
+
+    #beintern-fullscreen-toggle {
+        display: none;
+    }
+
+    .beintern-navbar-account-toggle {
+        gap: 4px;
+        padding: 2px;
+        font-size: 11px;
+        max-width: 130px;
+        overflow: hidden;
+    }
+
+    .beintern-navbar-avatar {
+        width: 32px;
+        height: 32px;
+    }
+
+    .beintern-account-dropdown {
+        min-width: min(250px, 85vw);
+    }
+
+    /* Fundo institucional */
+
+    .beintern-admin-background {
+        height: 190px;
+    }
+
+    /* Cabeçalho interno */
+
+    .beintern-page-header {
+        flex-direction: column;
+        align-items: stretch;
+
+        gap: 16px;
+
+        margin-top: 25px;
+        margin-bottom: 14px;
+        padding: 18px;
+    }
+
+    .beintern-page-heading {
+        gap: 12px;
+    }
+
+    .beintern-page-icon {
+        width: 44px;
+        height: 44px;
+        font-size: 20px;
+    }
+
+    .beintern-page-title {
+        font-size: 20px;
+    }
+
+    .beintern-page-description {
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    .beintern-page-actions {
+        width: 100%;
+        gap: 8px;
+    }
+
+    .beintern-page-actions .btn {
+        flex: 1 1 auto;
+        min-height: 38px;
+        font-size: 12px;
+    }
+
+    /* Cards e formulários */
+
+    .beintern-module-content .card-body {
+        padding: 16px;
+    }
+
+    .beintern-module-content .card-header {
+        padding: 14px 16px;
+    }
+
+    .beintern-module-content .form-control,
+    .beintern-module-content .form-select {
+        font-size: 16px;
+    }
+
+    /* Tabelas */
+
+    .beintern-table {
+        font-size: 12px;
+    }
+
+    .beintern-table th,
+    .beintern-table td {
+        padding: 10px 12px;
+    }
+
+    .pagination {
+        flex-wrap: wrap;
+        justify-content: center;
+        row-gap: 6px;
+    }
+
+    /* Rodapé */
+
+    .beintern-footer-content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .beintern-footer-copyright,
+    .beintern-footer-department {
+        font-size: 11px;
+    }
+
+}
+
+
+/* ==========================================================
+   07. TELEMÓVEIS COM ECRÃS PEQUENOS
+   Inferior a 576px
+   ========================================================== */
+
+@media (max-width: 575.98px) {
+
+    .beintern-admin-body {
+        --beintern-layout-padding: 12px;
+        --beintern-layout-gap: 10px;
+    }
+
+    .beintern-navbar-brand-icon {
+        display: none;
+    }
+
+    .beintern-navbar-brand-title {
+        font-size: 17px;
+    }
+
+    .beintern-navbar-account-toggle {
+        max-width: 72px;
+    }
+
+    .beintern-page-header {
+        padding: 16px;
+    }
+
+    .beintern-page-title {
+        font-size: 18px;
+    }
+
+    .beintern-page-description {
+        font-size: 11px;
+    }
+
+    .beintern-page-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+    }
+
+    .beintern-page-actions .btn {
+        flex: 1 1 100%;
+        justify-content: center;
+    }
+
+    .beintern-module-content .card-body {
+        padding: 14px;
+    }
+
+    .beintern-breadcrumb-wrapper {
+        overflow-wrap: anywhere;
+    }
+
+    .beintern-breadcrumb-wrapper .breadcrumb {
+        font-size: 11px;
+    }
+
+    .beintern-alert {
+        font-size: 12px;
+    }
+
+    .beintern-module-content .card-footer {
+        padding: 12px 14px;
+    }
+
+}
+
+
+/* ==========================================================
+   08. ACESSIBILIDADE — REDUÇÃO DE MOVIMENTO
+   ========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .beintern-sidebar,
+    .beintern-sidebar-backdrop,
+    .beintern-page-header {
+        transition: none;
+    }
+
+}

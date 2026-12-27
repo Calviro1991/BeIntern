@@ -1,0 +1,214 @@
+
+/* ==========================================================
+   BeIntern - Sistema de Gestão de Estágios Comunitários
+   BeIntern
+   FAS - Instituto de Desenvolvimento Local
+
+   Variáveis globais e identidade visual dinâmica
+
+   Referência: Proposta de Design de Interfaces
+   e Identidade Visual - Versão 0.1
+
+   Novembro de 2026
+   ========================================================== */
+
+:root {
+
+    /* ======================================================
+       1. Personalização visual do BeIntern
+       ====================================================== */
+
+    /*
+     * Paleta institucional padrão.
+     *
+     * Estas quatro variáveis representam as cores
+     * seleccionadas nas configurações de aparência.
+     *
+     * Futuramente poderão ser substituídas
+     * dinamicamente pelo tema escolhido.
+     */
+
+    --beintern-primary: #EF3033;
+    --beintern-secondary: #F47722;
+    --beintern-accent: #F7EB40;
+    --beintern-support: #51353B;
+
+
+/* Representações RGB da paleta institucional */
+
+--beintern-primary-rgb: 239, 48, 51;
+--beintern-secondary-rgb: 244, 119, 34;
+--beintern-accent-rgb: 247, 235, 64;
+--beintern-support-rgb: 81, 53, 59;
+
+
+    /* ======================================================
+       2. Compatibilidade com a identidade institucional
+       ====================================================== */
+
+    /*
+     * Mantemos as variáveis originais para garantir
+     * compatibilidade com os componentes existentes.
+     *
+     * Ao alterar a paleta, os componentes que utilizam
+     * estas variáveis acompanharão automaticamente
+     * as novas cores.
+     */
+
+    --beintern-brand-red: var(--beintern-primary);
+    --beintern-brand-orange: var(--beintern-secondary);
+    --beintern-brand-yellow: var(--beintern-accent);
+    --beintern-brand-burgundy: var(--beintern-support);
+
+
+    /* ======================================================
+       3. Cores de interface e texto
+       ====================================================== */
+
+    --beintern-color-background: #EEF0F7;
+    --beintern-color-white: #FFFFFF;
+    --beintern-color-graphite: #202438;
+    --beintern-color-secondary: #6D7C8D;
+
+
+    /* ======================================================
+       4. Cores de apoio e estados funcionais
+       ====================================================== */
+
+    /*
+     * Estas cores continuam independentes da paleta
+     * principal para preservar a identificação visual
+     * de estados, indicadores e funcionalidades.
+     */
+
+    --beintern-color-indigo: #4B58CD;
+    --beintern-color-green: #18AE80;
+    --beintern-color-gold: #DDA500;
+    --beintern-color-blue: #3186D1;
+
+
+    /* ======================================================
+       5. Gradientes dinâmicos
+       ====================================================== */
+
+    /*
+     * Gradiente principal:
+     * utilizado em cabeçalhos institucionais.
+     */
+
+    --beintern-gradient-primary: linear-gradient(
+        90deg,
+        var(--beintern-primary) 0%,
+        var(--beintern-secondary) 50%,
+        var(--beintern-accent) 100%
+    );
+
+
+    /*
+     * Gradiente dos cabeçalhos internos.
+     *
+     * Mantemos a composição institucional original
+     * no tema padrão.
+     */
+
+    --beintern-gradient-header: linear-gradient(
+        90deg,
+        var(--beintern-color-gold) 0%,
+        var(--beintern-primary) 50%,
+        var(--beintern-support) 100%
+    );
+
+
+    /*
+     * Gradiente dos botões principais.
+     *
+     * Preserva a combinação original no tema padrão.
+     */
+
+    --beintern-gradient-button: linear-gradient(
+        90deg,
+        var(--beintern-primary) 0%,
+        var(--beintern-color-gold) 100%
+    );
+
+
+    /* ======================================================
+       6. Tipografia institucional
+       ====================================================== */
+
+    --beintern-font-family: "Segoe UI", Arial, sans-serif;
+
+    --beintern-font-size-xs: 0.75rem;
+    --beintern-font-size-sm: 0.875rem;
+    --beintern-font-size-base: 1rem;
+    --beintern-font-size-lg: 1.125rem;
+    --beintern-font-size-xl: 1.25rem;
+    --beintern-font-size-2xl: 1.5rem;
+    --beintern-font-size-3xl: 1.875rem;
+    --beintern-font-size-4xl: 2.25rem;
+
+    --beintern-font-weight-normal: 400;
+    --beintern-font-weight-medium: 500;
+    --beintern-font-weight-semibold: 600;
+    --beintern-font-weight-bold: 700;
+
+
+    /* ======================================================
+       7. Dimensões do layout
+       ====================================================== */
+
+    --beintern-sidebar-width: 260px;
+    --beintern-sidebar-collapsed-width: 72px;
+    --beintern-navbar-height: 64px;
+
+    --beintern-auth-card-width: 440px;
+    --beintern-control-height: 46px;
+
+
+    /* ======================================================
+       8. Espaçamentos
+       ====================================================== */
+
+    --beintern-spacing-xs: 4px;
+    --beintern-spacing-sm: 8px;
+    --beintern-spacing-md: 16px;
+    --beintern-spacing-lg: 24px;
+    --beintern-spacing-xl: 32px;
+    --beintern-spacing-2xl: 48px;
+    --beintern-spacing-3xl: 64px;
+
+
+    /* ======================================================
+       9. Arredondamento de bordas
+       ====================================================== */
+
+    --beintern-radius-sm: 4px;
+    --beintern-radius-md: 6px;
+    --beintern-radius-lg: 8px;
+    --beintern-radius-xl: 12px;
+    --beintern-radius-2xl: 16px;
+    --beintern-radius-full: 9999px;
+
+
+    /* ======================================================
+       10. Sombras
+       ====================================================== */
+
+    --beintern-shadow-sm: 0 1px 3px rgba(32, 36, 56, 0.08);
+
+    --beintern-shadow-md: 0 4px 12px rgba(32, 36, 56, 0.10);
+
+    --beintern-shadow-lg: 0 8px 24px rgba(32, 36, 56, 0.12);
+
+    --beintern-shadow-xl: 0 16px 40px rgba(32, 36, 56, 0.15);
+
+
+    /* ======================================================
+       11. Transições e animações
+       ====================================================== */
+
+    --beintern-transition-fast: 150ms ease;
+    --beintern-transition-normal: 250ms ease;
+    --beintern-transition-slow: 350ms ease;
+
+}

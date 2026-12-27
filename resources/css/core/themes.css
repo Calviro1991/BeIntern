@@ -1,0 +1,303 @@
+/* ==========================================================
+   BeIntern - Sistema de Gestão de Estágios Comunitários
+   FAS - Instituto de Desenvolvimento Local
+
+   Gestão dos temas claro e escuro
+   Integração com as paletas dinâmicas de aparência
+
+   Referência: Proposta de Design de Interfaces
+   e Identidade Visual - Versão 0.1
+   Novembro de 2026
+   ========================================================== */
+
+
+/* ==========================================================
+   1. TEMA CLARO
+   ========================================================== */
+
+:root,
+[data-bs-theme="light"] {
+
+    color-scheme: light;
+
+
+    /* 1.1. Fundos e superfícies */
+
+    --beintern-bg-body: var(--beintern-color-background);
+    --beintern-bg-card: var(--beintern-color-white);
+    --beintern-bg-sidebar: var(--beintern-color-white);
+    --beintern-bg-navbar: var(--beintern-color-white);
+    --beintern-bg-hover: #F4F5F9;
+    --beintern-bg-input: #F5F6FA;
+
+    --beintern-bg-active:
+        rgba(var(--beintern-primary-rgb), 0.09);
+
+    --beintern-bg-auth: #F8F9FC;
+
+
+    /* 1.2. Cores dos textos */
+
+    --beintern-text-primary: var(--beintern-color-graphite);
+    --beintern-text-secondary: var(--beintern-color-secondary);
+    --beintern-text-muted: #657181;
+    --beintern-text-inverse: #FFFFFF;
+
+    --beintern-text-link: var(--beintern-primary);
+
+
+    /* 1.3. Bordas e separadores */
+
+    --beintern-border: #DFE3EB;
+    --beintern-border-hover: #BCC4D0;
+    --beintern-border-focus: var(--beintern-primary);
+
+
+    /* 1.4. Estados e mensagens */
+
+    --beintern-success: #087F5B;
+    --beintern-warning: #8A6500;
+    --beintern-danger: #C92528;
+    --beintern-info: #216BAA;
+
+    --beintern-success-bg: #E5F7F0;
+    --beintern-warning-bg: #FFF6D9;
+    --beintern-danger-bg: #FDEBEC;
+    --beintern-info-bg: #E8F2FC;
+
+
+    /* 1.5. Identidade das salas de reunião */
+
+    --beintern-room-one: var(--beintern-color-indigo);
+    --beintern-room-two: var(--beintern-color-green);
+
+
+    /* 1.6. Indicadores do Dashboard */
+
+    --beintern-stat-rooms: var(--beintern-color-indigo);
+    --beintern-stat-reservations: var(--beintern-color-green);
+    --beintern-stat-pending: var(--beintern-color-gold);
+    --beintern-stat-cancelled: var(--beintern-color-blue);
+
+
+    /* 1.7. Integração com o Bootstrap */
+
+    /* Tipografia dinâmica */
+
+    --bs-body-font-family: var(--beintern-font-family);
+    --bs-body-font-size: var(--beintern-font-size-sm, 0.875rem);
+
+
+    /* Fundo e cores principais */
+
+    --bs-body-bg: var(--beintern-bg-body);
+    --bs-body-color: var(--beintern-text-primary);
+
+
+    /* Cores secundárias */
+
+    --bs-secondary-color: var(--beintern-text-secondary);
+    --bs-tertiary-bg: var(--beintern-bg-hover);
+
+
+    /* Bordas */
+
+    --bs-border-color: var(--beintern-border);
+
+
+    /* Identidade principal dinâmica */
+
+    --bs-primary: var(--beintern-primary);
+    --bs-primary-rgb: var(--beintern-primary-rgb);
+
+    --bs-primary-text-emphasis: var(--beintern-primary);
+
+    --bs-primary-bg-subtle:
+        rgba(var(--beintern-primary-rgb), 0.10);
+
+    --bs-primary-border-subtle:
+        rgba(var(--beintern-primary-rgb), 0.30);
+
+
+    /* Links dinâmicos */
+
+    --bs-link-color: var(--beintern-text-link);
+    --bs-link-color-rgb: var(--beintern-primary-rgb);
+
+    --bs-link-hover-color: var(--beintern-support);
+    --bs-link-hover-color-rgb: var(--beintern-support-rgb);
+
+
+    /* Foco dos elementos */
+
+    --bs-focus-ring-color:
+        rgba(var(--beintern-primary-rgb), 0.25);
+
+}
+
+
+/* ==========================================================
+   2. TEMA ESCURO
+   ========================================================== */
+
+[data-bs-theme="dark"] {
+
+    color-scheme: dark;
+
+
+    /* 2.1. Fundos e superfícies */
+
+    --beintern-bg-body: #141622;
+    --beintern-bg-card: #202438;
+    --beintern-bg-sidebar: #1B1E2E;
+    --beintern-bg-navbar: #202438;
+    --beintern-bg-hover: #2C3148;
+    --beintern-bg-input: #191C2B;
+
+    --beintern-bg-active:
+        rgba(var(--beintern-primary-rgb), 0.20);
+
+    --beintern-bg-auth: #141622;
+
+
+    /* 2.2. Cores dos textos */
+
+    --beintern-text-primary: #F1F3F9;
+    --beintern-text-secondary: #B5BECE;
+    --beintern-text-muted: #A0ABBD;
+    --beintern-text-inverse: #FFFFFF;
+
+    --beintern-text-link: var(--beintern-primary);
+
+
+    /* 2.3. Bordas e separadores */
+
+    --beintern-border: #363C52;
+    --beintern-border-hover: #59617A;
+    --beintern-border-focus: var(--beintern-primary);
+
+
+    /* 2.4. Estados e mensagens */
+
+    --beintern-success: #5DDBAD;
+    --beintern-warning: #F5CB55;
+    --beintern-danger: #FF8587;
+    --beintern-info: #7BBEFF;
+
+    --beintern-success-bg: #18382E;
+    --beintern-warning-bg: #3C3220;
+    --beintern-danger-bg: #40252E;
+    --beintern-info-bg: #1C304A;
+
+
+    /* 2.5. Identidade das salas de reunião */
+
+    --beintern-room-one: #929BFF;
+    --beintern-room-two: #48D5AA;
+
+
+    /* 2.6. Indicadores do Dashboard */
+
+    --beintern-stat-rooms: var(--beintern-color-indigo);
+    --beintern-stat-reservations: var(--beintern-color-green);
+    --beintern-stat-pending: var(--beintern-color-gold);
+    --beintern-stat-cancelled: var(--beintern-color-blue);
+
+
+    /* 2.7. Sombras adaptadas ao tema escuro */
+
+    --beintern-shadow-sm:
+        0 1px 3px rgba(0, 0, 0, 0.20);
+
+    --beintern-shadow-md:
+        0 4px 12px rgba(0, 0, 0, 0.30);
+
+    --beintern-shadow-lg:
+        0 8px 24px rgba(0, 0, 0, 0.40);
+
+    --beintern-shadow-xl:
+        0 16px 40px rgba(0, 0, 0, 0.50);
+
+
+    /* 2.8. Integração com o Bootstrap */
+
+    /* Tipografia dinâmica */
+
+    --bs-body-font-family: var(--beintern-font-family);
+    --bs-body-font-size: var(--beintern-font-size-sm, 0.875rem);
+
+
+    /* Fundo e cores principais */
+
+    --bs-body-bg: var(--beintern-bg-body);
+    --bs-body-color: var(--beintern-text-primary);
+
+
+    /* Cores secundárias */
+
+    --bs-secondary-color: var(--beintern-text-secondary);
+    --bs-tertiary-bg: var(--beintern-bg-hover);
+
+
+    /* Bordas */
+
+    --bs-border-color: var(--beintern-border);
+
+
+    /* Identidade principal dinâmica */
+
+    --bs-primary: var(--beintern-primary);
+    --bs-primary-rgb: var(--beintern-primary-rgb);
+
+    --bs-primary-text-emphasis: var(--beintern-primary);
+
+    --bs-primary-bg-subtle:
+        rgba(var(--beintern-primary-rgb), 0.20);
+
+    --bs-primary-border-subtle:
+        rgba(var(--beintern-primary-rgb), 0.40);
+
+
+    /* Links dinâmicos */
+
+    --bs-link-color: var(--beintern-text-link);
+    --bs-link-color-rgb: var(--beintern-primary-rgb);
+
+    --bs-link-hover-color: var(--beintern-support);
+    --bs-link-hover-color-rgb: var(--beintern-support-rgb);
+
+
+    /* Foco dos elementos */
+
+    --bs-focus-ring-color:
+        rgba(var(--beintern-primary-rgb), 0.35);
+
+}
+
+
+/* ==========================================================
+   3. APLICAÇÃO GLOBAL DO TEMA
+   ========================================================== */
+
+body {
+
+    background-color: var(--beintern-bg-body);
+    color: var(--beintern-text-primary);
+
+    transition:
+        background-color var(--beintern-transition-normal),
+        color var(--beintern-transition-normal);
+
+}
+
+
+/* ==========================================================
+   4. SELECÇÃO DE TEXTO
+   ========================================================== */
+
+::selection {
+
+    background-color: var(--beintern-support);
+    color: #FFFFFF;
+
+}

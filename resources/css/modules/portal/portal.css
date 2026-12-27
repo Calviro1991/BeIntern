@@ -1,0 +1,700 @@
+
+/* BeIntern — Portal social */
+
+.beintern-social {
+    --social-bg: #f2f1ef;
+    --social-card: #ffffff;
+    --social-text: #202124;
+    --social-muted: #686970;
+    --social-border: #e5e5e5;
+    --social-soft: #f1f2f4;
+    --social-red: #ad1333;
+    --social-orange: #e87320;
+    --social-active: #f8e0e3;
+    background: var(--social-bg);
+    color: var(--social-text);
+    min-height: 100vh;
+}
+
+[data-bs-theme="dark"] .beintern-social {
+    --social-bg: #151517;
+    --social-card: #222225;
+    --social-text: #f5f5f5;
+    --social-muted: #b9b9bb;
+    --social-border: #39393d;
+    --social-soft: #303033;
+    --social-red: #ff7288;
+    --social-orange: #ffac74;
+    --social-active: #482931;
+}
+
+.beintern-social a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.beintern-social [id] {
+    scroll-margin-top: 100px;
+}
+
+.beintern-social h2,
+.beintern-social h3 {
+    color: var(--social-text);
+}
+
+.beintern-social small,
+.social-muted {
+    color: var(--social-muted);
+}
+
+.beintern-social [hidden] {
+    display: none !important;
+}
+
+/* Cabeçalho */
+
+.social-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    background: var(--social-card);
+    border-bottom: 1px solid var(--social-border);
+    box-shadow: 0 2px 10px rgba(0,0,0,.04);
+}
+
+.social-navbar-inner {
+    min-height: 74px;
+    padding: 0 26px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.social-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--social-red) !important;
+    letter-spacing: -.055em;
+    white-space: nowrap;
+}
+
+.social-brand > span:last-child {
+    color: var(--social-orange);
+    margin-left: -8px;
+}
+
+.social-logo {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: inline-grid;
+    place-items: center;
+    background: #ad1333;
+    color: white;
+    font-size: 1.65rem;
+    flex-shrink: 0;
+}
+
+.social-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--social-soft);
+    border: 1px solid var(--social-border);
+    border-radius: 14px;
+    padding: 10px 14px;
+    width: 290px;
+    color: var(--social-muted);
+}
+
+.social-search input {
+    background: transparent;
+    border: none;
+    outline: none;
+    width: 100%;
+    color: var(--social-text);
+}
+
+.social-navigation {
+    display: flex;
+    align-items: stretch;
+    align-self: stretch;
+    justify-content: center;
+    flex: 1;
+    gap: 30px;
+}
+
+.social-navigation a {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    position: relative;
+    font-weight: 650;
+    color: var(--social-muted);
+}
+
+.social-navigation a i {
+    font-size: 1.4rem;
+}
+
+.social-navigation a.active {
+    color: var(--social-red);
+    border-bottom: 3px solid var(--social-red);
+}
+
+.social-navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.social-theme {
+    border: none;
+    background: var(--social-soft);
+    color: var(--social-text);
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+}
+
+.social-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 11px 24px;
+    border-radius: 9px;
+    background: #ad1333;
+    color: #fff !important;
+    font-weight: 700;
+}
+
+/* Estrutura */
+
+.social-layout {
+    max-width: 1580px;
+    margin: 0 auto;
+    padding: 26px 24px;
+    display: grid;
+    grid-template-columns: 245px minmax(0, 1fr) 305px;
+    gap: 23px;
+    align-items: start;
+}
+
+.social-sidebar,
+.social-right {
+    position: sticky;
+    top: 98px;
+    display: grid;
+    gap: 17px;
+    max-height: calc(100vh - 115px);
+    overflow-y: auto;
+}
+
+.social-feed {
+    display: grid;
+    gap: 18px;
+    min-width: 0;
+}
+
+.social-card {
+    background: var(--social-card);
+    border: 1px solid var(--social-border);
+    border-radius: 15px;
+    box-shadow: 0 2px 6px rgba(0,0,0,.045);
+    overflow: hidden;
+}
+
+/* Menu */
+
+.social-welcome {
+    padding: 20px;
+    background: var(--social-card);
+}
+
+.social-welcome h2 {
+    font-size: 1.35rem;
+    font-weight: 800;
+    margin: 15px 0 7px;
+    letter-spacing: -.04em;
+}
+
+.social-welcome p {
+    color: var(--social-muted);
+    margin-bottom: 0;
+}
+
+.social-menu {
+    display: grid;
+    gap: 4px;
+}
+
+.social-menu a {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 13px;
+    border-radius: 10px;
+    font-weight: 550;
+}
+
+.social-menu a i {
+    color: var(--social-orange);
+    font-size: 1.35rem;
+}
+
+.social-menu a:hover,
+.social-menu a.active {
+    background: var(--social-active);
+    color: var(--social-red);
+}
+
+.social-sidebar-footer {
+    padding: 10px;
+    font-size: .8rem;
+    color: var(--social-muted);
+}
+
+.social-sidebar-footer strong {
+    color: var(--social-red);
+}
+
+/* Destaques */
+
+.social-section-title {
+    border-left: 5px solid var(--social-orange);
+    padding-left: 12px;
+    font-size: 1.4rem;
+    margin-bottom: 16px;
+    font-weight: 800;
+}
+
+.social-stories-grid {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 10px;
+}
+
+.social-story {
+    position: relative;
+    height: 225px;
+    border-radius: 15px;
+    background: #51353b;
+    overflow: hidden;
+}
+
+.social-story img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.social-story:nth-child(2) img {
+    object-position: 35% center;
+}
+
+.social-story:nth-child(4) img {
+    object-position: 90% center;
+}
+
+.social-story::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent 40%,rgba(0,0,0,.8));
+}
+
+.social-story span {
+    position: absolute;
+    bottom: 14px;
+    left: 12px;
+    right: 8px;
+    z-index: 1;
+    color: white;
+    font-weight: 750;
+}
+
+.social-story-placeholder {
+    height: 100%;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(145deg,#ad1333,#51353b);
+    color: #fff;
+    font-size: 2.6rem;
+}
+
+/* Composição do feed */
+
+.social-composer {
+    padding: 16px 18px 6px;
+}
+
+.social-composer-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.social-avatar {
+    display: grid;
+    place-items: center;
+    width: 45px;
+    height: 45px;
+    flex: 0 0 45px;
+    border-radius: 50%;
+    background: #ad1333;
+    color: white;
+    font-weight: 800;
+    font-size: 1.1rem;
+}
+
+.social-composer-input {
+    flex: 1;
+    background: var(--social-soft);
+    color: var(--social-muted) !important;
+    padding: 11px 15px;
+    border-radius: 24px;
+}
+
+.social-login-link {
+    font-weight: 700;
+    color: var(--social-red) !important;
+    font-size: .9rem;
+}
+
+.social-composer-actions,
+.social-post-actions {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    border-top: 1px solid var(--social-border);
+    padding: 9px 0;
+}
+
+.social-composer-actions a,
+.social-post-actions button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 9px 4px;
+    color: var(--social-muted);
+    border: none;
+    background: transparent;
+    font-size: .9rem;
+    font-weight: 600;
+}
+
+.social-composer-actions i {
+    color: var(--social-orange);
+    font-size: 1.25rem;
+}
+
+.social-post-actions button:disabled {
+    opacity: .5;
+}
+
+.social-post-actions button:not(:disabled):hover {
+    background: var(--social-soft);
+    border-radius: 8px;
+}
+
+.social-post-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 20px 10px;
+}
+
+.social-post-header small {
+    display: block;
+    font-size: .8rem;
+}
+
+.social-post-content {
+    padding: 12px 20px;
+}
+
+.social-post-content h3 {
+    font-size: 1.15rem;
+    font-weight: 750;
+    margin-bottom: 10px;
+}
+
+.social-post-content p {
+    line-height: 1.65;
+    margin-bottom: 5px;
+}
+
+.social-post-image {
+    display: block;
+    width: calc(100% - 28px);
+    margin: 0 14px;
+    aspect-ratio: 16 / 9;
+    border-radius: 12px;
+    object-fit: cover;
+}
+
+.social-image-note {
+    display: block;
+    margin: 8px 15px;
+}
+
+.social-post-actions {
+    margin: 10px 15px 0;
+}
+
+/* Painel lateral direito */
+
+.social-right-card {
+    padding: 4px 17px;
+}
+
+.social-right-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 21px 0;
+}
+
+.social-right-item + .social-right-item {
+    border-top: 1px solid var(--social-border);
+}
+
+.social-right-item > i:first-child {
+    color: var(--social-orange);
+    font-size: 1.8rem;
+}
+
+.social-right-item > div {
+    flex: 1;
+}
+
+.social-right-item h3,
+.social-join h3 {
+    font-size: 1.05rem;
+    font-weight: 800;
+    margin: 0 0 4px;
+}
+
+.social-right-item p,
+.social-join p {
+    margin: 0;
+    color: var(--social-muted);
+    font-size: .87rem;
+}
+
+.social-join {
+    padding: 20px;
+}
+
+.social-join h3 i {
+    color: var(--social-red);
+    margin-right: 5px;
+}
+
+.social-join p {
+    line-height: 1.7;
+    margin: 16px 0;
+}
+
+.social-join .social-button {
+    width: 100%;
+}
+
+/* Conteúdos complementares */
+
+.social-content-section {
+    padding: 24px;
+}
+
+.social-content-section h2 {
+    font-size: 1.2rem;
+    font-weight: 750;
+    margin-bottom: 16px;
+}
+
+.social-content-section h2 i {
+    color: var(--social-orange);
+    margin-right: 8px;
+}
+
+.social-content-section p {
+    color: var(--social-muted);
+}
+
+.social-list-item,
+.social-content-section details {
+    padding: 14px 0;
+    border-top: 1px solid var(--social-border);
+}
+
+.social-gallery {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 10px;
+    margin-bottom: 13px;
+}
+
+.social-gallery img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* Responsividade */
+
+@media (max-width: 1200px) {
+    .social-layout {
+        grid-template-columns: 210px minmax(0,1fr);
+    }
+
+    .social-right {
+        display: none;
+    }
+
+    .social-navigation {
+        display: none;
+    }
+
+    .social-search {
+        flex: 1;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .social-navbar-inner {
+        flex-wrap: wrap;
+        padding: 12px;
+        gap: 12px;
+    }
+
+    .social-brand {
+        font-size: 1.4rem;
+    }
+
+    .social-navbar-actions {
+        margin-left: auto;
+    }
+
+    .social-search {
+        order: 3;
+        flex: 0 0 100%;
+    }
+
+    .social-layout {
+        display: block;
+        padding: 15px 10px;
+    }
+
+    .social-sidebar {
+        display: none;
+    }
+
+    .social-story {
+        height: 150px;
+    }
+
+    .social-story span {
+        font-size: .75rem;
+    }
+
+    .social-story-placeholder {
+        font-size: 1.8rem;
+    }
+
+    .social-composer-input,
+    .social-login-link {
+        font-size: .78rem;
+    }
+
+    .social-composer-actions a {
+        font-size: .75rem;
+    }
+
+    .beintern-social [id] {
+        scroll-margin-top: 150px;
+    }
+}
+
+
+/* Comunidade — Presença online */
+
+.community-online {
+    padding: 22px;
+}
+
+.community-online-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.community-online-icon {
+    width: 54px;
+    height: 54px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: rgba(25,135,84,.10);
+    color: #198754;
+    border-radius: 14px;
+    font-size: 1.6rem;
+}
+
+.community-online-label {
+    color: var(--social-muted);
+    font-size: .85rem;
+    font-weight: 600;
+}
+
+.community-online-value {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--social-text);
+}
+
+.community-presence-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #198754;
+}
+
+.community-online-footer {
+    margin-top: 15px;
+    color: var(--social-muted);
+    font-size: .78rem;
+}
+
+.community-login-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    padding: 11px;
+    margin-top: 17px;
+    border-radius: 9px;
+    background: #ad1333;
+    color: #ffffff !important;
+    font-size: .87rem;
+    font-weight: 700;
+}
+
+.community-mobile-online {
+    display: none;
+}
+
+@media (max-width: 1200px) {
+    .community-mobile-online {
+        display: block;
+    }
+}

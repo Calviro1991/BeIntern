@@ -1,0 +1,290 @@
+/* ==========================================================
+   BeIntern — Ficha individual do utilizador
+   ========================================================== */
+
+.beintern-profile-card {
+    background: var(--beintern-bg-card);
+    border: 1px solid var(--beintern-border);
+    border-radius: 14px;
+    box-shadow: var(--beintern-shadow-sm);
+    overflow: hidden;
+}
+
+/* Cabeçalho de identificação */
+
+.beintern-profile-hero {
+    position: relative;
+}
+
+.beintern-profile-hero::before {
+    content: '';
+    display: block;
+    width: 100%;
+    height: 4px;
+    background: var(--beintern-gradient-primary);
+}
+
+.beintern-profile-hero-body {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 24px;
+    padding: 28px;
+}
+
+.beintern-profile-avatar {
+    width: 92px;
+    height: 92px;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+
+    color: var(--beintern-primary);
+    background: var(--beintern-bg-active);
+    border: 4px solid rgba(var(--beintern-primary-rgb), .15);
+    border-radius: 50%;
+
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.beintern-profile-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.beintern-profile-identity {
+    flex: 1;
+    min-width: 160px;
+}
+
+.beintern-profile-name {
+    margin: 0 0 7px;
+    font-size: 25px;
+    font-weight: 700;
+    color: var(--beintern-text-primary);
+    overflow-wrap: anywhere;
+}
+
+.beintern-profile-email {
+    font-size: 13px;
+    color: var(--beintern-text-secondary);
+    overflow-wrap: anywhere;
+}
+
+.beintern-profile-position {
+    font-size: 13px;
+    color: var(--beintern-text-secondary);
+    margin-top: 5px;
+}
+
+.beintern-profile-id {
+    padding: 12px 20px;
+    text-align: center;
+    border-left: 1px solid var(--beintern-border);
+}
+
+.beintern-profile-id strong {
+    font-size: 24px;
+    color: var(--beintern-text-primary);
+}
+
+/* Secções */
+
+.beintern-profile-card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 22px;
+    border-bottom: 1px solid var(--beintern-border);
+}
+
+.beintern-profile-card-header h3 {
+    margin: 0;
+    color: var(--beintern-text-primary);
+    font-weight: 700;
+    font-size: 15px;
+}
+
+.beintern-profile-section-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    background: var(--beintern-bg-active);
+    color: var(--beintern-primary);
+    border-radius: 9px;
+    font-size: 18px;
+}
+
+.beintern-profile-card-body {
+    padding: 20px 22px;
+}
+
+/* Perfis de acesso */
+
+.beintern-profile-role {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    background: var(--beintern-bg-hover);
+    border: 1px solid var(--beintern-border);
+    border-radius: 12px;
+    padding: 15px;
+}
+
+.beintern-profile-role-icon {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: var(--beintern-bg-card);
+    color: var(--beintern-primary);
+    font-size: 22px;
+}
+
+.beintern-profile-role-name {
+    color: var(--beintern-text-primary);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.beintern-profile-role-description {
+    color: var(--beintern-text-secondary);
+    font-size: 12px;
+    line-height: 1.5;
+    margin-top: 5px;
+}
+
+/* Informações do utilizador */
+
+.beintern-profile-detail-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 0;
+}
+
+.beintern-profile-detail-row:first-child {
+    padding-top: 0;
+}
+
+.beintern-profile-detail-row:last-child {
+    padding-bottom: 0;
+}
+
+.beintern-profile-detail-row + .beintern-profile-detail-row {
+    border-top: 1px solid var(--beintern-border);
+}
+
+.beintern-profile-detail-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--beintern-bg-hover);
+    color: var(--beintern-text-secondary);
+    border-radius: 9px;
+    font-size: 18px;
+}
+
+.beintern-profile-label {
+    font-size: 12px;
+    color: var(--beintern-text-muted);
+    margin-bottom: 4px;
+    font-weight: 500;
+}
+
+.beintern-profile-value {
+    color: var(--beintern-text-primary);
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.beintern-profile-value.is-empty {
+    color: var(--beintern-text-muted);
+    font-weight: 400;
+}
+
+/* Estados funcionais */
+
+.beintern-profile-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.beintern-profile-badge.is-active {
+    background: var(--beintern-success-bg);
+    color: var(--beintern-success);
+}
+
+.beintern-profile-badge.is-inactive {
+    background: var(--beintern-danger-bg);
+    color: var(--beintern-danger);
+}
+
+.beintern-profile-badge.is-info {
+    background: var(--beintern-info-bg);
+    color: var(--beintern-info);
+}
+
+.beintern-profile-badge.is-warning {
+    background: var(--beintern-warning-bg);
+    color: var(--beintern-warning);
+}
+
+/* Histórico */
+
+.beintern-profile-history-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+/* Responsividade */
+
+@media (max-width: 575.98px) {
+
+    .beintern-profile-hero-body {
+        gap: 16px;
+        padding: 20px;
+    }
+
+    .beintern-profile-avatar {
+        width: 68px;
+        height: 68px;
+        font-size: 25px;
+    }
+
+    .beintern-profile-name {
+        font-size: 20px;
+    }
+
+    .beintern-profile-id {
+        padding: 10px 14px;
+        border-left: 0;
+        background: var(--beintern-bg-hover);
+        border-radius: 9px;
+    }
+
+    .beintern-profile-card-header,
+    .beintern-profile-card-body {
+        padding: 16px;
+    }
+}

@@ -1,0 +1,256 @@
+/* ==========================================================
+   BeIntern — Gestão de utilizadores
+   Cartões institucionais
+   ========================================================== */
+
+/* Estrutura principal */
+
+.beintern-user-card {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--beintern-border);
+    border-radius: 16px;
+    background: var(--beintern-bg-card);
+    box-shadow: var(--beintern-shadow-sm);
+
+    transition:
+        transform .2s ease,
+        box-shadow .2s ease;
+}
+
+.beintern-user-card::before {
+    content: '';
+    display: block;
+    width: 100%;
+    height: 4px;
+    background: var(--beintern-gradient-primary);
+}
+
+.beintern-user-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--beintern-shadow-lg);
+}
+
+.beintern-user-card-body {
+    padding: 20px;
+}
+
+/* Cabeçalho e identificação */
+
+.beintern-user-card-heading {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.beintern-user-card-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    flex-shrink: 0;
+    overflow: hidden;
+    border-radius: 50%;
+    background: var(--beintern-bg-active);
+    border: 2px solid rgba(var(--beintern-primary-rgb), .18);
+    color: var(--beintern-primary);
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.beintern-user-card-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.beintern-user-card-identity {
+    flex: 1;
+    min-width: 120px;
+}
+
+.beintern-user-card-name {
+    display: block;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 1.4;
+    text-decoration: none;
+    color: var(--beintern-text-primary);
+    overflow-wrap: anywhere;
+}
+
+.beintern-user-card-name:hover {
+    color: var(--beintern-primary);
+}
+
+.beintern-user-card-email {
+    font-size: 12px;
+    color: var(--beintern-text-secondary);
+    overflow-wrap: anywhere;
+    margin-top: 4px;
+}
+
+.beintern-user-card-position {
+    color: var(--beintern-text-secondary);
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.beintern-user-own-account {
+    display: inline-flex;
+    align-items: center;
+    margin-top: 7px;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--beintern-info);
+}
+
+/* Estado da conta */
+
+.beintern-user-status {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.beintern-user-status-dot {
+    height: 7px;
+    width: 7px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.beintern-user-status-active {
+    color: var(--beintern-success);
+    background: var(--beintern-success-bg);
+}
+
+.beintern-user-status-inactive {
+    color: var(--beintern-danger);
+    background: var(--beintern-danger-bg);
+}
+
+/* Área de perfis de acesso */
+
+.beintern-user-card-role {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--beintern-bg-hover);
+    border: 1px solid var(--beintern-border);
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 18px;
+}
+
+.beintern-user-role-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border-radius: 9px;
+    background: var(--beintern-bg-card);
+    color: var(--beintern-primary);
+    font-size: 19px;
+}
+
+.beintern-user-role-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 3px;
+}
+
+.beintern-user-role-name {
+    color: var(--beintern-text-primary);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* Informações complementares */
+
+.beintern-user-detail-label {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--beintern-text-muted);
+    margin-bottom: 3px;
+}
+
+.beintern-user-detail-value {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--beintern-text-primary);
+    overflow-wrap: anywhere;
+}
+
+.beintern-user-card-information {
+    margin-bottom: 16px;
+}
+
+/* Último acesso */
+
+.beintern-user-last-access {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-top: 1px solid var(--beintern-border);
+    padding-top: 14px;
+}
+
+.beintern-user-last-access-icon {
+    height: 32px;
+    width: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--beintern-border);
+    border-radius: 8px;
+    color: var(--beintern-text-secondary);
+}
+
+/* Acções */
+
+.beintern-user-card .card-footer {
+    padding: 12px 16px;
+    border-top: 1px solid var(--beintern-border);
+    background: var(--beintern-bg-card);
+}
+
+.beintern-user-card .card-footer .btn {
+    min-height: 34px;
+    border-radius: 7px;
+}
+
+.beintern-user-card-view {
+    margin-right: auto;
+    font-weight: 600;
+}
+
+@media (max-width: 575.98px) {
+
+    .beintern-user-card-body {
+        padding: 16px;
+    }
+
+    .beintern-user-card-avatar {
+        width: 46px;
+        height: 46px;
+        font-size: 18px;
+    }
+
+    .beintern-user-card-name {
+        font-size: 14px;
+    }
+}

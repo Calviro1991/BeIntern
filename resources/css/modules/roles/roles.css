@@ -1,0 +1,540 @@
+/*
+|--------------------------------------------------------------------------
+| BeIntern - Perfis e Permissões
+|--------------------------------------------------------------------------
+| FAS - Instituto de Desenvolvimento Local
+|--------------------------------------------------------------------------
+*/
+
+.beintern-role-directory {
+    --rd-radius: 15px;
+}
+
+/* Variações semânticas */
+
+.rd-primary {
+    --rd-accent: var(--beintern-primary);
+    --rd-accent-bg: rgba(var(--beintern-primary-rgb), .10);
+}
+
+.rd-info {
+    --rd-accent: var(--beintern-info);
+    --rd-accent-bg: var(--beintern-info-bg);
+}
+
+.rd-success {
+    --rd-accent: var(--beintern-success);
+    --rd-accent-bg: var(--beintern-success-bg);
+}
+
+.rd-warning {
+    --rd-accent: var(--beintern-warning);
+    --rd-accent-bg: var(--beintern-warning-bg);
+}
+
+.rd-neutral {
+    --rd-accent: var(--beintern-text-secondary);
+    --rd-accent-bg: var(--beintern-bg-hover);
+}
+
+/* Indicadores */
+
+.rd-stat {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    height: 100%;
+    padding: 19px;
+    background: var(--beintern-bg-card);
+    border: 1px solid var(--beintern-border);
+    border-radius: var(--rd-radius);
+    box-shadow: var(--beintern-shadow-sm);
+}
+
+.rd-stat-icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: var(--rd-accent-bg);
+    color: var(--rd-accent);
+    font-size: 22px;
+}
+
+.rd-stat-label {
+    font-size: .77rem;
+    color: var(--beintern-text-secondary);
+    margin-bottom: 5px;
+}
+
+.rd-stat-value {
+    color: var(--beintern-text-primary);
+    font-size: 1.8rem;
+    font-weight: 750;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Protecção institucional */
+
+.rd-notice {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 17px 20px;
+    border: 1px solid var(--beintern-border);
+    border-left: 4px solid var(--beintern-info);
+    border-radius: 12px;
+    background: var(--beintern-bg-card);
+}
+
+.rd-notice-icon {
+    color: var(--beintern-info);
+    font-size: 27px;
+    flex-shrink: 0;
+}
+
+.rd-notice h2 {
+    font-size: .9rem;
+    font-weight: 650;
+    color: var(--beintern-text-primary);
+    margin: 0 0 5px;
+}
+
+.rd-notice p {
+    font-size: .8rem;
+    color: var(--beintern-text-secondary);
+    margin: 0;
+}
+
+/* Pesquisa */
+
+.rd-toolbar {
+    padding: 20px;
+    background: var(--beintern-bg-card);
+    border: 1px solid var(--beintern-border);
+    border-radius: var(--rd-radius);
+}
+
+.rd-toolbar h2 {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--beintern-text-primary);
+}
+
+.rd-toolbar .form-control,
+.rd-toolbar .input-group-text {
+    min-height: 43px;
+    border-color: var(--beintern-border);
+    background: var(--beintern-bg-card);
+    font-size: .84rem;
+}
+
+.rd-toolbar .input-group-text {
+    color: var(--beintern-text-muted);
+}
+
+/* Barra de resultados */
+
+.rd-results-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 0;
+}
+
+.rd-result-count {
+    color: var(--beintern-text-secondary);
+    font-size: .85rem;
+}
+
+.rd-result-count strong {
+    color: var(--beintern-text-primary);
+}
+
+.rd-view-switch {
+    display: inline-flex;
+    gap: 4px;
+    padding: 4px;
+    border: 1px solid var(--beintern-border);
+    border-radius: 10px;
+    background: var(--beintern-bg-hover);
+}
+
+.rd-view-switch a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 12px;
+    border-radius: 7px;
+    color: var(--beintern-text-secondary);
+    text-decoration: none;
+    font-size: .8rem;
+    font-weight: 500;
+}
+
+.rd-view-switch a.active {
+    color: var(--beintern-primary);
+    background: var(--beintern-bg-card);
+    font-weight: 650;
+    box-shadow: var(--beintern-shadow-sm);
+}
+
+/* Cartões de perfis */
+
+.rd-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: var(--beintern-bg-card);
+    border: 1px solid var(--beintern-border);
+    border-radius: var(--rd-radius);
+    box-shadow: var(--beintern-shadow-sm);
+    transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.rd-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--beintern-shadow-md);
+}
+
+.rd-card-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 22px;
+}
+
+.rd-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 19px;
+}
+
+.rd-role-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 54px;
+    height: 54px;
+    color: var(--rd-accent);
+    background: var(--rd-accent-bg);
+    border-radius: 14px;
+    font-size: 25px;
+}
+
+/* Tipo de perfil */
+
+.rd-type {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 10px;
+    border-radius: 30px;
+    white-space: nowrap;
+    font-size: .72rem;
+    font-weight: 600;
+}
+
+.rd-protected {
+    color: var(--beintern-text-secondary);
+    background: var(--beintern-bg-hover);
+    border: 1px solid var(--beintern-border);
+}
+
+.rd-custom {
+    color: var(--beintern-info);
+    background: var(--beintern-info-bg);
+}
+
+/* Identificação */
+
+.rd-role-identity {
+    margin-bottom: 12px;
+}
+
+.rd-role-identity h3 {
+    margin: 0 0 5px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--beintern-text-primary);
+}
+
+.rd-role-identity a,
+.rd-table-name {
+    color: var(--beintern-text-primary);
+    text-decoration: none;
+}
+
+.rd-role-identity a:hover,
+.rd-table-name:hover {
+    color: var(--beintern-primary);
+}
+
+.rd-role-code {
+    color: var(--beintern-text-muted);
+    font-family: monospace;
+    font-size: .76rem;
+    overflow-wrap: anywhere;
+}
+
+.rd-role-description {
+    margin-bottom: 20px;
+    color: var(--beintern-text-secondary);
+    font-size: .83rem;
+    line-height: 1.6;
+}
+
+/* Indicadores dentro dos cartões */
+
+.rd-role-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 15px;
+    margin-top: auto;
+    background: var(--beintern-bg-hover);
+    border: 1px solid var(--beintern-border);
+    border-radius: 11px;
+}
+
+.rd-role-metrics > div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 0 8px;
+}
+
+.rd-role-metrics > div + div {
+    border-left: 1px solid var(--beintern-border);
+    padding-left: 18px;
+}
+
+.rd-role-metrics strong {
+    color: var(--beintern-text-primary);
+    font-size: 1.4rem;
+    line-height: 1.2;
+    font-weight: 700;
+}
+
+.rd-role-metrics span {
+    color: var(--beintern-text-muted);
+    font-size: .73rem;
+}
+
+/* Rodapé e acções */
+
+.rd-card-footer {
+    padding: 15px 22px;
+    border-top: 1px solid var(--beintern-border);
+}
+
+.rd-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.rd-actions form {
+    margin: 0;
+}
+
+.rd-card-footer .rd-details-link {
+    margin-right: auto;
+}
+
+.rd-details-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--beintern-primary);
+    text-decoration: none;
+    font-size: .82rem;
+    font-weight: 600;
+}
+
+.rd-details-link:hover {
+    color: var(--beintern-primary);
+    text-decoration: underline;
+}
+
+.rd-action-button {
+    display: inline-grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--beintern-border);
+    border-radius: 8px;
+    color: var(--beintern-text-secondary);
+    background: var(--beintern-bg-card);
+    text-decoration: none;
+}
+
+.rd-action-button:hover {
+    color: var(--beintern-primary);
+    border-color: var(--beintern-primary);
+}
+
+.rd-action-button.rd-danger:hover {
+    color: var(--beintern-danger);
+    background: var(--beintern-danger-bg);
+    border-color: var(--beintern-danger);
+}
+
+/* Visualização em tabela */
+
+.rd-table-container {
+    background: var(--beintern-bg-card);
+    border: 1px solid var(--beintern-border);
+    border-radius: var(--rd-radius);
+}
+
+.rd-table {
+    min-width: 800px;
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--beintern-text-primary);
+    --bs-table-border-color: var(--beintern-border);
+}
+
+.rd-table thead th {
+    padding: 15px 18px;
+    background: var(--beintern-bg-hover);
+    color: var(--beintern-text-secondary);
+    font-size: .72rem;
+    font-weight: 650;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.rd-table tbody td {
+    padding: 18px;
+    font-size: .85rem;
+}
+
+.rd-table tbody tr:hover td {
+    background: var(--beintern-bg-hover);
+}
+
+.rd-table-identity {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 260px;
+}
+
+.rd-table-identity .rd-role-icon {
+    width: 42px;
+    height: 42px;
+    font-size: 20px;
+    border-radius: 11px;
+}
+
+.rd-table-name {
+    font-weight: 650;
+}
+
+.rd-table-description {
+    margin-top: 4px;
+    font-size: .76rem;
+    color: var(--beintern-text-secondary);
+}
+
+/* Paginação */
+
+.rd-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 20px 0;
+    color: var(--beintern-text-secondary);
+    font-size: .82rem;
+}
+
+.rd-pagination .pagination {
+    margin-bottom: 0;
+}
+
+/* Ausência de resultados */
+
+.rd-empty {
+    text-align: center;
+    padding: 55px 20px;
+    border: 1px solid var(--beintern-border);
+    border-radius: var(--rd-radius);
+    background: var(--beintern-bg-card);
+}
+
+.rd-empty > i {
+    display: block;
+    margin-bottom: 15px;
+    font-size: 2.7rem;
+    color: var(--beintern-text-muted);
+}
+
+.rd-empty h3 {
+    font-size: 1rem;
+    color: var(--beintern-text-primary);
+}
+
+.rd-empty p {
+    font-size: .85rem;
+    color: var(--beintern-text-secondary);
+}
+
+/* Acessibilidade */
+
+.beintern-role-directory a:focus-visible,
+.beintern-role-directory button:focus-visible {
+    outline: 2px solid var(--beintern-primary);
+    outline-offset: 3px;
+}
+
+/* Responsividade */
+
+@media (max-width: 767px) {
+
+    .rd-stat {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 15px;
+        gap: 8px;
+    }
+
+    .rd-stat-value {
+        font-size: 1.6rem;
+    }
+
+    .rd-card-body {
+        padding: 17px;
+    }
+
+    .rd-card-footer {
+        padding: 15px 17px;
+    }
+
+    .rd-notice {
+        align-items: flex-start;
+        padding: 15px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .rd-card {
+        transition: none;
+    }
+
+    .rd-card:hover {
+        transform: none;
+    }
+}

@@ -1,0 +1,455 @@
+/*
+|--------------------------------------------------------------------------
+| BeIntern - Configurador de Perfis de Acesso
+|--------------------------------------------------------------------------
+| FAS - Instituto de Desenvolvimento Local
+|--------------------------------------------------------------------------
+*/
+
+.rf-card {
+    background: var(--beintern-bg-card);
+    border: 1px solid var(--beintern-border);
+    border-radius: 15px;
+    box-shadow: var(--beintern-shadow-sm);
+}
+
+/* Cabeçalhos */
+
+.rf-header {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 20px;
+    border-bottom: 1px solid var(--beintern-border);
+}
+
+.rf-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 43px;
+    height: 43px;
+    border-radius: 11px;
+    background: rgba(var(--beintern-primary-rgb), .10);
+    color: var(--beintern-primary);
+    font-size: 21px;
+}
+
+.rf-header h2 {
+    margin: 0;
+    color: var(--beintern-text-primary);
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.rf-header p {
+    margin: 4px 0 0;
+    color: var(--beintern-text-secondary);
+    font-size: .78rem;
+}
+
+.rf-body {
+    padding: 20px;
+}
+
+/* Formulário */
+
+.beintern-role-builder .form-label {
+    font-size: .82rem;
+    font-weight: 650;
+    color: var(--beintern-text-primary);
+    margin-bottom: 8px;
+}
+
+.beintern-role-builder .form-control,
+.beintern-role-builder .input-group-text {
+    min-height: 43px;
+    font-size: .84rem;
+    color: var(--beintern-text-primary);
+    background-color: var(--beintern-bg-card);
+    border-color: var(--beintern-border);
+}
+
+.beintern-role-builder .form-control.is-invalid {
+    border-color: var(--bs-danger);
+}
+
+.beintern-role-builder .form-text {
+    color: var(--beintern-text-muted);
+    font-size: .74rem;
+}
+
+.beintern-role-builder textarea {
+    resize: vertical;
+}
+
+.beintern-role-builder .form-check-input {
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+.beintern-role-builder .form-check-input:checked {
+    background-color: var(--beintern-primary);
+    border-color: var(--beintern-primary);
+}
+
+.beintern-role-builder .form-check-input:indeterminate {
+    background-color: var(--beintern-primary);
+    border-color: var(--beintern-primary);
+}
+
+/* Informações complementares */
+
+.rf-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-top: 15px;
+    border-top: 1px solid var(--beintern-border);
+}
+
+.rf-meta > div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: .8rem;
+    color: var(--beintern-text-secondary);
+}
+
+/* Resumo de acesso */
+
+.rf-metrics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.rf-metric {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 15px;
+    background: var(--beintern-bg-hover);
+    border-radius: 10px;
+    border: 1px solid var(--beintern-border);
+}
+
+.rf-metric strong {
+    font-size: 1.8rem;
+    line-height: 1.1;
+    color: var(--beintern-text-primary);
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+}
+
+.rf-metric span {
+    font-size: .72rem;
+    color: var(--beintern-text-secondary);
+}
+
+.rf-metric-selected {
+    background: rgba(var(--beintern-primary-rgb), .08);
+    border-color: rgba(var(--beintern-primary-rgb), .15);
+}
+
+.rf-metric-selected strong {
+    color: var(--beintern-primary);
+}
+
+.rf-progress {
+    display: block;
+    width: 100%;
+    height: 6px;
+    border: 0;
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--beintern-bg-hover);
+    color: var(--beintern-primary);
+    accent-color: var(--beintern-primary);
+}
+
+.rf-progress::-webkit-progress-bar {
+    background: var(--beintern-bg-hover);
+}
+
+.rf-progress::-webkit-progress-value {
+    background: var(--beintern-primary);
+}
+
+.rf-progress::-moz-progress-bar {
+    background: var(--beintern-primary);
+}
+
+.rf-summary-text {
+    font-size: .75rem;
+    color: var(--beintern-text-secondary);
+}
+
+.rf-security-note,
+.rf-dependencies {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 13px;
+    background: var(--beintern-bg-hover);
+    border: 1px solid var(--beintern-border);
+    border-radius: 10px;
+    color: var(--beintern-text-secondary);
+}
+
+.rf-security-note > i {
+    color: var(--beintern-success);
+    font-size: 20px;
+}
+
+.rf-security-note p,
+.rf-dependencies p {
+    margin: 0;
+    font-size: .76rem;
+    line-height: 1.6;
+}
+
+.rf-dependencies strong {
+    display: block;
+    margin-bottom: 5px;
+    font-size: .8rem;
+    color: var(--beintern-text-primary);
+}
+
+.rf-dependencies code {
+    color: var(--beintern-text-primary);
+}
+
+/* Filtros */
+
+.rf-filter-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.rf-filter-toolbar .form-check-label,
+.rf-filter-toolbar .btn {
+    font-size: .77rem;
+}
+
+.rf-filter-hint {
+    font-size: .75rem;
+    color: var(--beintern-text-muted);
+}
+
+/* Módulos expansíveis */
+
+.rf-modules {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.rf-module {
+    border: 1px solid var(--beintern-border);
+    border-radius: 11px;
+    overflow: hidden;
+    background: var(--beintern-bg-card);
+}
+
+.rf-module-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 15px;
+    min-height: 60px;
+    cursor: pointer;
+    background: var(--beintern-bg-hover);
+    list-style: none;
+}
+
+.rf-module-header::-webkit-details-marker {
+    display: none;
+}
+
+.rf-module-icon {
+    display: grid;
+    place-items: center;
+    width: 35px;
+    height: 35px;
+    flex-shrink: 0;
+    color: var(--beintern-primary);
+    background: rgba(var(--beintern-primary-rgb), .10);
+    border-radius: 9px;
+    font-size: 18px;
+}
+
+.rf-module-name {
+    flex: 1;
+    min-width: 0;
+    color: var(--beintern-text-primary);
+    font-size: .86rem;
+    font-weight: 600;
+}
+
+.rf-module-count {
+    padding: 4px 9px;
+    border: 1px solid var(--beintern-border);
+    border-radius: 7px;
+    background: var(--beintern-bg-card);
+    color: var(--beintern-text-secondary);
+    font-size: .74rem;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+.rf-module.has-selection .rf-module-count {
+    background: rgba(var(--beintern-primary-rgb), .10);
+    color: var(--beintern-primary);
+    border-color: rgba(var(--beintern-primary-rgb), .20);
+}
+
+.rf-module-chevron {
+    font-size: .82rem;
+    color: var(--beintern-text-muted);
+    transition: transform .15s ease;
+}
+
+.rf-module[open] .rf-module-chevron {
+    transform: rotate(180deg);
+}
+
+.rf-module-body {
+    padding: 12px;
+    border-top: 1px solid var(--beintern-border);
+}
+
+.rf-module-select {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 7px 10px 12px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid var(--beintern-border);
+    color: var(--beintern-text-secondary);
+    font-size: .8rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Permissões individuais */
+
+.rf-permission {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px;
+    margin-bottom: 4px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+.rf-permission:hover {
+    background: var(--beintern-bg-hover);
+}
+
+.rf-permission:has(input:checked) {
+    border-color: rgba(var(--beintern-primary-rgb), .20);
+    background: rgba(var(--beintern-primary-rgb), .06);
+}
+
+.rf-permission-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 4px;
+}
+
+.rf-permission-info strong {
+    font-size: .81rem;
+    color: var(--beintern-text-primary);
+    font-weight: 550;
+}
+
+.rf-permission-info small,
+.rf-permission-info code {
+    font-size: .72rem;
+    color: var(--beintern-text-muted);
+    overflow-wrap: anywhere;
+}
+
+/* Acções */
+
+.rf-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 18px 22px;
+    background: var(--beintern-bg-card);
+    border: 1px solid var(--beintern-border);
+    border-radius: 14px;
+    box-shadow: var(--beintern-shadow-sm);
+}
+
+.rf-actions .btn {
+    min-height: 42px;
+    padding: 9px 18px;
+    font-size: .84rem;
+    font-weight: 600;
+}
+
+/* Estado vazio */
+
+.rf-empty {
+    text-align: center;
+    padding: 40px 15px;
+}
+
+.rf-empty > i {
+    font-size: 2.3rem;
+    color: var(--beintern-text-muted);
+}
+
+.rf-empty h3 {
+    margin-top: 12px;
+    font-size: 1rem;
+}
+
+.rf-empty p {
+    font-size: .8rem;
+    color: var(--beintern-text-secondary);
+}
+
+.beintern-role-builder [hidden] {
+    display: none !important;
+}
+
+/* Acessibilidade */
+
+.rf-module-header:focus-visible {
+    outline: 2px solid var(--beintern-primary);
+    outline-offset: -3px;
+}
+
+/* Responsividade */
+
+@media (max-width: 767px) {
+    .rf-body,
+    .rf-header {
+        padding: 15px;
+    }
+
+    .rf-module-header {
+        padding: 10px;
+        gap: 8px;
+    }
+
+    .rf-actions {
+        padding: 16px;
+    }
+
+    .rf-module-name {
+        font-size: .8rem;
+    }
+}

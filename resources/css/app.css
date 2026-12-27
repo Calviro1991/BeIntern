@@ -1,9 +1,33 @@
-@import 'tailwindcss';
+/* Framework */
+@import 'bootstrap/dist/css/bootstrap.min.css';
+@import 'bootstrap-icons/font/bootstrap-icons.css';
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
+/* Identidade visual */
+@import './core/variables.css';
+@import './core/base.css';
+@import './core/themes.css';
 
-@theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
-}
+/* Interfaces */
+@import './layouts/auth.css';
+@import './layouts/layout.css';
+@import './components/components.css';
+@import './modules/dashboard/dashboard.css';
+
+/* Responsividade */
+@import './layouts/responsive.css';
+
+@import './modules/users/users.css';
+
+@import './user-profile.css';
+
+@import './users-list.css';
+
+@import './modules/users/user-form.css';
+
+@import './modules/roles/roles.css';
+
+@import './modules/roles/role-details.css';
+
+@import './modules/roles/role-form.css';
+
+@import './modules/portal/portal.css';
